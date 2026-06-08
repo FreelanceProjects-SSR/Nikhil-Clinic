@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: #123044;
+  background:
+    radial-gradient(circle at top left, rgba(103, 232, 249, 0.35), transparent 32rem),
+    linear-gradient(180deg, #f8feff 0%, #ffffff 45%, #f0fdfa 100%);
+}
+
+::selection {
+  color: #ffffff;
+  background: #10b8b0;
+}
+
+.section-pad {
+  @apply px-4 py-16 sm:px-6 lg:px-8 lg:py-24;
+}
+
+.container-page {
+  @apply mx-auto max-w-7xl;
+}
+
+.glass-panel {
+  @apply border border-white/70 bg-white/80 shadow-soft backdrop-blur-xl;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-cyan-600 via-teal-500 to-emerald-500 bg-clip-text text-transparent;
+}
