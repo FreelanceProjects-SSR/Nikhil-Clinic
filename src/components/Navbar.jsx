@@ -1,4 +1,4 @@
-import { Menu, Sparkles, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { clinic } from "../data/siteData.js";
 
@@ -18,11 +18,15 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 lg:px-6">
       <nav className="container-page glass-panel rounded-2xl px-4 py-3 sm:px-5">
         <div className="flex items-center justify-between gap-3">
-          <a href="#home" className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-dental-gold to-dental-honey text-white shadow-glow">
-              <Sparkles className="h-5 w-5" />
+          <a href="#home" className="flex min-w-0 items-center gap-3">
+            <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-glow ring-1 ring-dental-honey/25">
+              <img
+                src="/LOGO R .jpg.jpeg"
+                alt={`${clinic.name} logo`}
+                className="h-full w-full object-cover object-center"
+              />
             </span>
-            <span>
+            <span className="min-w-0">
               <span className="block text-base font-black leading-tight text-dental-ink sm:text-lg">
                 {clinic.name}
               </span>
