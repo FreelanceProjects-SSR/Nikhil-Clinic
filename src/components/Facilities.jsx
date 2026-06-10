@@ -12,10 +12,10 @@ export default function Facilities() {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {facilities.map(([title, text, Icon]) => (
-            <div key={title} className="rounded-3xl bg-gradient-to-br from-white to-cyan-50 p-6 shadow-soft">
-              <Icon className="mb-5 h-8 w-8 text-teal-500" />
+            <div key={title} className="rounded-3xl bg-gradient-to-br from-white to-dental-cream p-6 shadow-soft">
+              <Icon className="mb-5 h-8 w-8 text-dental-gold" />
               <h3 className="font-black text-dental-ink">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
+              <p className="mt-3 text-sm leading-6 text-stone-600">{text}</p>
             </div>
           ))}
         </div>

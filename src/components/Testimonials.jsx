@@ -10,7 +10,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="section-pad bg-gradient-to-b from-cyan-50 to-white">
+    <section className="section-pad bg-gradient-to-b from-dental-cream to-white">
       <div className="container-page">
         <SectionHeader
           eyebrow="Testimonials"
@@ -26,7 +26,7 @@ export default function Testimonials() {
                 ))}
               </div>
               <p className="text-lg font-black leading-7 text-dental-ink">"{quote}"</p>
-              <p className="mt-5 text-sm font-bold text-teal-600">{name}</p>
+              <p className="mt-5 text-sm font-bold text-dental-gold">{name}</p>
             </article>
           ))}
         </div>

@@ -37,14 +37,14 @@ function App() {
       <Footer />
       <a
         href="tel:+919876543210"
-        className="fixed bottom-5 left-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-sky-500 text-white shadow-glow transition hover:-translate-y-1"
+        className="fixed bottom-5 left-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-dental-gold text-white shadow-glow transition hover:-translate-y-1"
         aria-label="Call clinic"
       >
         <Phone className="h-6 w-6" />
       </a>
       <a
         href="https://wa.me/919876543210"
-        className="fixed bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-glow transition hover:-translate-y-1"
+        className="fixed bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-dental-ink text-white shadow-glow transition hover:-translate-y-1"
         aria-label="WhatsApp clinic"
       >
         <WhatsAppIcon className="h-7 w-7" />

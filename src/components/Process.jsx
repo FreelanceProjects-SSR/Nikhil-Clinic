@@ -20,13 +20,13 @@ export default function Process() {
         />
         <div className="grid gap-4 md:grid-cols-5">
           {steps.map(([kicker, title, Icon], index) => (
-            <div key={title} className="relative rounded-3xl bg-gradient-to-br from-white to-cyan-50 p-6 text-center shadow-soft">
-              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal-500 text-white shadow-glow">
+            <div key={title} className="relative rounded-3xl bg-gradient-to-br from-white to-dental-cream p-6 text-center shadow-soft">
+              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-dental-gold text-white shadow-glow">
                 <Icon className="h-7 w-7" />
               </div>
-              <p className="text-xs font-black uppercase tracking-widest text-teal-600">{kicker}</p>
+              <p className="text-xs font-black uppercase tracking-widest text-dental-gold">{kicker}</p>
               <h3 className="mt-2 font-black text-dental-ink">{title}</h3>
-              {index < steps.length - 1 && <span className="absolute -right-2 top-1/2 hidden h-1 w-4 bg-cyan-200 md:block" />}
+              {index < steps.length - 1 && <span className="absolute -right-2 top-1/2 hidden h-1 w-4 bg-dental-honey/35 md:block" />}
             </div>
           ))}
         </div>

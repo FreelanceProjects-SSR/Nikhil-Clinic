@@ -3,7 +3,7 @@ import SectionHeader from "./SectionHeader.jsx";
 
 export default function Gallery() {
   return (
-    <section id="gallery" className="section-pad bg-emerald-50">
+    <section id="gallery" className="section-pad bg-dental-cream">
       <div className="container-page">
         <SectionHeader
           eyebrow="Patient Smiles"

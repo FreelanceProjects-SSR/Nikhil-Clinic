@@ -4,7 +4,7 @@ import SectionHeader from "./SectionHeader.jsx";
 
 export default function BeforeAfter() {
   return (
-    <section className="section-pad bg-gradient-to-br from-dental-ink via-teal-950 to-cyan-900 text-white">
+    <section className="section-pad bg-gradient-to-br from-dental-ink via-stone-900 to-dental-gold text-white">
       <div className="container-page">
         <SectionHeader
           eyebrow="Smile Transformations"
@@ -21,12 +21,12 @@ export default function BeforeAfter() {
                 </span>
               </div>
               <div className="px-2 py-4">
-                <div className="mb-2 flex items-center gap-2 text-emerald-300">
+                <div className="mb-2 flex items-center gap-2 text-yellow-300">
                   <Sparkles className="h-4 w-4" />
                   <p className="text-xs font-black uppercase tracking-widest">Transformation</p>
                 </div>
                 <p className="text-base font-black text-white">{title}</p>
-                <p className="mt-2 text-sm font-semibold leading-6 text-cyan-100">{text}</p>
+                <p className="mt-2 text-sm font-semibold leading-6 text-amber-50">{text}</p>
               </div>
             </article>
           ))}

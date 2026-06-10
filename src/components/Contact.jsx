@@ -12,34 +12,34 @@ export default function Contact() {
           text="Share your details and preferred treatment. The clinic team can contact you with appointment confirmation."
         />
         <div className="grid gap-6 lg:grid-cols-[1fr_0.82fr]">
-          <form className="rounded-[2rem] bg-gradient-to-br from-cyan-50 to-emerald-50 p-5 shadow-soft sm:p-8">
+          <form className="rounded-[2rem] bg-gradient-to-br from-dental-cream to-white p-5 shadow-soft sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm font-bold text-slate-700">
+              <label className="grid gap-2 text-sm font-bold text-stone-700">
                 Name
-                <input className="rounded-2xl border border-cyan-100 bg-white px-4 py-3 outline-none ring-teal-400 focus:ring-2" placeholder="Your name" />
+                <input className="rounded-2xl border border-dental-honey/25 bg-white px-4 py-3 outline-none ring-dental-honey focus:ring-2" placeholder="Your name" />
               </label>
-              <label className="grid gap-2 text-sm font-bold text-slate-700">
+              <label className="grid gap-2 text-sm font-bold text-stone-700">
                 Mobile Number
-                <input className="rounded-2xl border border-cyan-100 bg-white px-4 py-3 outline-none ring-teal-400 focus:ring-2" placeholder="+91" />
+                <input className="rounded-2xl border border-dental-honey/25 bg-white px-4 py-3 outline-none ring-dental-honey focus:ring-2" placeholder="+91" />
               </label>
-              <label className="grid gap-2 text-sm font-bold text-slate-700">
+              <label className="grid gap-2 text-sm font-bold text-stone-700">
                 Treatment Needed
-                <select className="rounded-2xl border border-cyan-100 bg-white px-4 py-3 outline-none ring-teal-400 focus:ring-2">
+                <select className="rounded-2xl border border-dental-honey/25 bg-white px-4 py-3 outline-none ring-dental-honey focus:ring-2">
                   {services.slice(0, 12).map(([title]) => (
                     <option key={title}>{title}</option>
                   ))}
                 </select>
               </label>
-              <label className="grid gap-2 text-sm font-bold text-slate-700">
+              <label className="grid gap-2 text-sm font-bold text-stone-700">
                 Preferred Date
-                <input type="date" className="rounded-2xl border border-cyan-100 bg-white px-4 py-3 outline-none ring-teal-400 focus:ring-2" />
+                <input type="date" className="rounded-2xl border border-dental-honey/25 bg-white px-4 py-3 outline-none ring-dental-honey focus:ring-2" />
               </label>
-              <label className="grid gap-2 text-sm font-bold text-slate-700 sm:col-span-2">
+              <label className="grid gap-2 text-sm font-bold text-stone-700 sm:col-span-2">
                 Message
-                <textarea rows="5" className="rounded-2xl border border-cyan-100 bg-white px-4 py-3 outline-none ring-teal-400 focus:ring-2" placeholder="Tell us about tooth pain, checkup needs or preferred time." />
+                <textarea rows="5" className="rounded-2xl border border-dental-honey/25 bg-white px-4 py-3 outline-none ring-dental-honey focus:ring-2" placeholder="Tell us about tooth pain, checkup needs or preferred time." />
               </label>
             </div>
-            <button type="button" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-dental-ink px-7 py-4 font-black text-white shadow-soft transition hover:bg-teal-600 sm:w-auto">
+            <button type="button" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-dental-ink px-7 py-4 font-black text-white shadow-soft transition hover:bg-dental-gold sm:w-auto">
               Submit Appointment <Send className="h-5 w-5" />
             </button>
           </form>
@@ -50,9 +50,9 @@ export default function Contact() {
               [Mail, "Email", clinic.email],
               [Timer, "Working Hours", clinic.hours]
             ].map(([Icon, label, value]) => (
-              <div key={label} className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-cyan-100">
-                <Icon className="mb-4 h-7 w-7 text-teal-500" />
-                <p className="text-sm font-black uppercase tracking-widest text-slate-400">{label}</p>
+              <div key={label} className="rounded-3xl bg-white p-6 shadow-soft ring-1 ring-dental-honey/20">
+                <Icon className="mb-4 h-7 w-7 text-dental-gold" />
+                <p className="text-sm font-black uppercase tracking-widest text-stone-400">{label}</p>
                 <p className="mt-2 text-lg font-black text-dental-ink">{value}</p>
               </div>
             ))}

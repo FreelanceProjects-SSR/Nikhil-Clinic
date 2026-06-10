@@ -7,16 +7,16 @@ export default {
       },
       colors: {
         dental: {
-          ink: "#123044",
-          teal: "#10b8b0",
-          aqua: "#67e8f9",
-          mint: "#9df5cf",
-          sky: "#e0f7ff"
+          ink: "#2f2412",
+          gold: "#b8860b",
+          honey: "#d7a52f",
+          cream: "#fff8e6",
+          pearl: "#fffdf7"
         }
       },
       boxShadow: {
-        glow: "0 22px 70px rgba(16, 184, 176, 0.2)",
-        soft: "0 16px 45px rgba(18, 48, 68, 0.1)"
+        glow: "0 22px 70px rgba(184, 134, 11, 0.22)",
+        soft: "0 16px 45px rgba(47, 36, 18, 0.1)"
       }
     }
   },

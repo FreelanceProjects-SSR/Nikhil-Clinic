@@ -29,8 +29,8 @@ export default function About() {
           />
           <div className="grid gap-4 sm:grid-cols-3">
             {["Clean rooms", "Expert care", "Family visits"].map((item) => (
-              <div key={item} className="rounded-3xl bg-cyan-50 p-5 shadow-soft">
-                <p className="text-3xl font-black text-teal-500">0{item.length % 4 + 1}</p>
+              <div key={item} className="rounded-3xl bg-dental-cream p-5 shadow-soft">
+                <p className="text-3xl font-black text-dental-gold">0{item.length % 4 + 1}</p>
                 <p className="mt-2 font-extrabold text-dental-ink">{item}</p>
               </div>
             ))}
