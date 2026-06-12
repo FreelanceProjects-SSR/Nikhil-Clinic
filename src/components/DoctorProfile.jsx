@@ -127,26 +127,23 @@ function ContactCard({ item }) {
 export default function DoctorProfile() {
   return (
     <main className="page-top bg-[#fbf8f0] px-4 pb-14 text-dental-ink sm:px-6 sm:pb-16 lg:px-8">
-      <div className="mx-auto w-full max-w-6xl">
-        <section className="rounded-[1.5rem] border border-dental-honey/20 bg-white p-4 shadow-glow sm:rounded-[2rem] sm:p-7 lg:p-9">
-          <div className="grid gap-6 lg:grid-cols-[17rem_1fr] lg:items-start">
-            <div className="w-full lg:max-w-[17rem]">
-              <div className="rounded-[1.5rem] bg-gradient-to-br from-dental-gold via-dental-honey to-dental-ink p-1.5 shadow-soft">
-                <div className="overflow-hidden rounded-[1.25rem] bg-white p-2">
-                  <img
-                    src={doctor.image}
-                    alt={`${doctor.name}, ${doctor.title}`}
-                    loading="eager"
-                    decoding="async"
-                    width="864"
-                    height="1152"
-                    className="h-72 w-full rounded-2xl object-cover object-top sm:h-96 lg:h-[25rem]"
-                  />
-                </div>
-              </div>
+      <div className="mx-auto w-full max-w-[90rem]">
+        <section className="overflow-hidden rounded-[1.5rem] border border-dental-honey/20 bg-white shadow-glow sm:rounded-[2rem]">
+          <div className="grid items-stretch gap-0 lg:grid-cols-[31rem_minmax(0,1fr)]">
+            <div className="relative min-h-[28rem] overflow-hidden bg-dental-ink sm:min-h-[34rem] lg:min-h-0">
+              <img
+                src={doctor.image}
+                alt={`${doctor.name}, ${doctor.title}`}
+                loading="eager"
+                decoding="async"
+                width="864"
+                height="1152"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dental-ink/20 via-transparent to-dental-gold/8" />
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0 p-4 sm:p-7 lg:p-9">
               <p className="text-xs font-black uppercase tracking-[0.2em] text-dental-gold sm:tracking-[0.3em]">Doctor Profile</p>
               <div className="mt-4 flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                 <div>
