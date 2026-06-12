@@ -1,8 +1,50 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ChevronsLeftRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { images } from "../data/siteData.js";
 import SectionHeader from "./SectionHeader.jsx";
+
+const stats = [
+  { value: 2, label: "Clean rooms", pad: true },
+  { value: 10, label: "Expert care", suffix: "+" },
+  { value: 1000, label: "Family visits", suffix: "+" }
+];
+
+function CountUpNumber({ value, suffix = "", pad = false }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return undefined;
+
+    const duration = value >= 1000 ? 1600 : 950;
+    let animationFrame;
+    let startTime;
+
+    const animate = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+      setCount(Math.floor(easedProgress * value));
+
+      if (progress < 1) {
+        animationFrame = window.requestAnimationFrame(animate);
+      } else {
+        setCount(value);
+      }
+    };
+
+    animationFrame = window.requestAnimationFrame(animate);
+
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [isInView, value]);
+
+  const displayValue = pad ? String(count).padStart(2, "0") : count.toLocaleString("en-IN");
+
+  return <span ref={ref}>{displayValue}{suffix}</span>;
+}
 
 export default function About() {
   const [slider, setSlider] = useState(50);
@@ -10,18 +52,20 @@ export default function About() {
   return (
     <section id="about" className="section-pad bg-white">
       <div className="container-page">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {[images.clinic, images.chair, images.dentist].map((image, index) => (
               <motion.img
                 key={image}
                 src={image}
                 alt="Modern dental clinic"
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className={`h-full min-h-48 rounded-3xl object-cover shadow-soft ${index === 0 ? "col-span-2 aspect-[16/10]" : "aspect-square"}`}
+                className={`h-full min-h-36 rounded-2xl object-cover shadow-soft sm:min-h-48 sm:rounded-3xl ${index === 0 ? "col-span-2 aspect-[16/10]" : "aspect-square"}`}
               />
             ))}
           </div>
@@ -32,11 +76,13 @@ export default function About() {
               title="Modern dental care built for families in Tenkasi"
               text="Our newly built dental clinic in Kuthukalvalasai, Tenkasi provides complete dental care for all teeth and gum related problems. From regular checkups to advanced treatments, we offer safe, clean, modern and patient-friendly dental services for children, adults and senior citizens."
             />
-            <div className="grid gap-4 sm:grid-cols-3">
-              {["Clean rooms", "Expert care", "Family visits"].map((item) => (
-                <div key={item} className="rounded-3xl bg-dental-cream p-5 shadow-soft">
-                  <p className="text-3xl font-black text-dental-gold">0{item.length % 4 + 1}</p>
-                  <p className="mt-2 font-extrabold text-dental-ink">{item}</p>
+            <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+              {stats.map(({ value, label, suffix, pad }) => (
+                <div key={label} className="rounded-2xl bg-dental-cream p-4 shadow-soft sm:rounded-3xl sm:p-5">
+                  <p className="text-2xl font-black text-dental-gold sm:text-3xl">
+                    <CountUpNumber value={value} suffix={suffix} pad={pad} />
+                  </p>
+                  <p className="mt-2 font-extrabold text-dental-ink">{label}</p>
                 </div>
               ))}
             </div>
@@ -47,46 +93,54 @@ export default function About() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          className="mx-auto mt-12 max-w-4xl"
+          className="mx-auto mt-10 max-w-4xl sm:mt-12"
         >
           <div className="mb-6 text-center">
-            <p className="text-sm font-black uppercase tracking-[0.28em] text-dental-gold">Smile Makeover</p>
-            <h2 className="mt-3 text-3xl font-black leading-tight text-dental-ink sm:text-4xl">
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-dental-gold sm:text-sm sm:tracking-[0.28em]">Smile Makeover</p>
+            <h2 className="mt-3 text-2xl font-black leading-tight text-dental-ink sm:text-4xl">
               Teeth Whitening Results
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base font-semibold leading-7 text-stone-600">
+            <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold leading-7 text-stone-600 sm:text-base">
               Drag the slider to compare untreated teeth with professionally whitened teeth.
             </p>
           </div>
 
-          <div className="rounded-[2rem] border border-dental-honey/20 bg-gradient-to-br from-white via-dental-pearl to-dental-cream p-2 shadow-glow sm:p-3">
-            <div className="relative aspect-[4/3] min-h-60 overflow-hidden rounded-3xl bg-white shadow-soft sm:aspect-[16/8] sm:min-h-72 lg:aspect-[16/6.5] lg:min-h-0">
+          <div className="rounded-[1.5rem] border border-dental-honey/20 bg-gradient-to-br from-white via-dental-pearl to-dental-cream p-2 shadow-glow sm:rounded-[2rem] sm:p-3">
+            <div className="relative aspect-[4/3] min-h-56 overflow-hidden rounded-2xl bg-white shadow-soft sm:aspect-[16/8] sm:min-h-72 sm:rounded-3xl lg:aspect-[16/6.5] lg:min-h-0">
               <img
-                src="/teeth1.png"
+                src="/optimized/teeth-before.jpg"
                 alt="Untreated yellow-stained teeth before whitening"
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="734"
                 className="absolute inset-0 h-full w-full rounded-3xl object-cover object-center"
               />
               <img
-                src="/teeth2.png"
+                src="/optimized/teeth-after.jpg"
                 alt="Professionally whitened teeth after treatment"
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="734"
                 className="absolute inset-0 h-full w-full rounded-3xl object-cover object-center transition-[clip-path] duration-150 ease-out"
                 style={{ clipPath: `inset(0 0 0 ${slider}%)` }}
               />
 
               <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-between p-3 sm:p-5">
                 <span className="rounded-full bg-dental-ink/80 px-4 py-2 text-[0.65rem] font-black uppercase tracking-[0.22em] text-white shadow-soft sm:text-xs">
-                  BEFORE
+                  Before
                 </span>
                 <span className="rounded-full bg-dental-gold px-4 py-2 text-[0.65rem] font-black uppercase tracking-[0.22em] text-white shadow-soft sm:text-xs">
-                  AFTER
+                  After
                 </span>
               </div>
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-between bg-gradient-to-t from-dental-ink/70 to-transparent p-3 pt-12 sm:p-5 sm:pt-16">
-                <span className="rounded-full bg-white/95 px-3 py-2 text-xs font-black text-dental-ink shadow-soft sm:text-sm">
+                <span className="rounded-full bg-white/95 px-3 py-2 text-[0.68rem] font-black text-dental-ink shadow-soft sm:text-sm">
                   {slider}% Untreated
                 </span>
-                <span className="rounded-full bg-white/95 px-3 py-2 text-xs font-black text-dental-gold shadow-soft sm:text-sm">
+                <span className="rounded-full bg-white/95 px-3 py-2 text-[0.68rem] font-black text-dental-gold shadow-soft sm:text-sm">
                   {100 - slider}% Whitening
                 </span>
               </div>

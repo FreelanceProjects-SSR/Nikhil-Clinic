@@ -1,15 +1,22 @@
 import { Phone } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import About from "./components/About.jsx";
-import BeforeAfter from "./components/BeforeAfter.jsx";
+import Careers from "./components/Careers.jsx";
 import Contact from "./components/Contact.jsx";
+import DoctorProfile from "./components/DoctorProfile.jsx";
 import Facilities from "./components/Facilities.jsx";
 import Footer from "./components/Footer.jsx";
 import Gallery from "./components/Gallery.jsx";
 import Hero from "./components/Hero.jsx";
+import LegalPage from "./components/LegalPage.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Process from "./components/Process.jsx";
 import Services from "./components/Services.jsx";
 import Testimonials from "./components/Testimonials.jsx";
+import TreatmentDetail from "./components/TreatmentDetail.jsx";
+import { facilityDetails, serviceDetails, specialistTreatments } from "./data/siteData.js";
+
+const normalizeHash = (value) => value || "#home";
 
 function WhatsAppIcon(props) {
   return (
@@ -20,35 +27,157 @@ function WhatsAppIcon(props) {
 }
 
 function App() {
+  const [hash, setHash] = useState(() => normalizeHash(window.location.hash));
+  const currentHashRef = useRef(normalizeHash(window.location.hash));
+  const historyStackRef = useRef([normalizeHash(window.location.hash)]);
+  const historyIndexRef = useRef(0);
+  const navigationModeRef = useRef("push");
+  const scrollPositionsRef = useRef({});
+  const treatmentSlug = hash.startsWith("#treatment/") ? hash.replace("#treatment/", "") : "";
+  const serviceSlug = hash.startsWith("#service/") ? hash.replace("#service/", "") : "";
+  const facilitySlug = hash.startsWith("#facility/") ? hash.replace("#facility/", "") : "";
+  const isAboutPage = hash === "#about";
+  const isServicesPage = hash === "#services";
+  const isFacilitiesPage = hash === "#facilities";
+  const isGalleryPage = hash === "#gallery";
+  const isReviewsPage = hash === "#reviews";
+  const isContactPage = hash === "#contact";
+  const isCareersPage = hash === "#careers";
+  const isDoctorPage = hash === "#doctor/juliet";
+  const isPrivacyPage = hash === "#privacy-policy";
+  const isTermsPage = hash === "#terms-of-use";
+  const selectedTreatment = useMemo(
+    () => specialistTreatments.find((treatment) => treatment.slug === treatmentSlug),
+    [treatmentSlug]
+  );
+  const selectedService = useMemo(
+    () => serviceDetails.find((service) => service.slug === serviceSlug),
+    [serviceSlug]
+  );
+  const selectedFacility = useMemo(
+    () => facilityDetails.find((facility) => facility.slug === facilitySlug),
+    [facilitySlug]
+  );
+  const selectedDetail = selectedTreatment || selectedService || selectedFacility;
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const previousHash = currentHashRef.current;
+      const nextHash = normalizeHash(window.location.hash);
+      const stack = historyStackRef.current;
+      const currentIndex = historyIndexRef.current;
+
+      scrollPositionsRef.current[previousHash] = window.scrollY;
+
+      if (currentIndex > 0 && stack[currentIndex - 1] === nextHash) {
+        historyIndexRef.current = currentIndex - 1;
+        navigationModeRef.current = "restore";
+      } else if (currentIndex < stack.length - 1 && stack[currentIndex + 1] === nextHash) {
+        historyIndexRef.current = currentIndex + 1;
+        navigationModeRef.current = "restore";
+      } else {
+        stack.splice(currentIndex + 1);
+        stack.push(nextHash);
+        historyIndexRef.current = stack.length - 1;
+        navigationModeRef.current = "push";
+      }
+
+      currentHashRef.current = nextHash;
+      setHash(nextHash);
+    };
+
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "auto";
+      }
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (navigationModeRef.current === "restore") {
+      const savedTop = scrollPositionsRef.current[hash] ?? 0;
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: savedTop, behavior: "auto" });
+      });
+      return;
+    }
+
+    if (selectedDetail || isAboutPage || isServicesPage || isFacilitiesPage || isGalleryPage || isReviewsPage || isContactPage || isCareersPage || isDoctorPage || isPrivacyPage || isTermsPage) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [hash, selectedDetail, isAboutPage, isServicesPage, isFacilitiesPage, isGalleryPage, isReviewsPage, isContactPage, isCareersPage, isDoctorPage, isPrivacyPage, isTermsPage]);
+
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-x-clip">
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Facilities />
-        <BeforeAfter />
-        <Gallery />
-        <Process />
-        <Testimonials />
-        <Contact />
-      </main>
+      {selectedDetail ? (
+        <TreatmentDetail treatment={selectedDetail} />
+      ) : isDoctorPage ? (
+        <DoctorProfile />
+      ) : isPrivacyPage ? (
+        <LegalPage type="privacy" />
+      ) : isTermsPage ? (
+        <LegalPage type="terms" />
+      ) : isAboutPage ? (
+        <main className="page-top">
+          <About />
+        </main>
+      ) : isServicesPage ? (
+        <main className="page-top">
+          <Services />
+        </main>
+      ) : isFacilitiesPage ? (
+        <main className="page-top">
+          <Facilities />
+        </main>
+      ) : isGalleryPage ? (
+        <main className="page-top">
+          <Gallery />
+        </main>
+      ) : isReviewsPage ? (
+        <main className="page-top">
+          <Testimonials />
+        </main>
+      ) : isContactPage ? (
+        <main className="page-top">
+          <Contact />
+        </main>
+      ) : isCareersPage ? (
+        <main className="page-top">
+          <Careers />
+        </main>
+      ) : (
+        <main>
+          <Hero />
+          <About />
+          <Process />
+        </main>
+      )}
       <Footer />
-      <a
-        href="tel:+919876543210"
-        className="fixed bottom-5 left-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-dental-gold text-white shadow-glow transition hover:-translate-y-1"
-        aria-label="Call clinic"
-      >
-        <Phone className="h-6 w-6" />
-      </a>
-      <a
-        href="https://wa.me/919876543210"
-        className="fixed bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-dental-ink text-white shadow-glow transition hover:-translate-y-1"
-        aria-label="WhatsApp clinic"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </a>
+      {!selectedDetail && (
+        <>
+          <a
+            href="tel:+919876543210"
+            className="fixed bottom-4 left-3 z-50 grid h-12 w-12 place-items-center rounded-full bg-dental-gold text-white shadow-glow transition duration-300 hover:-translate-y-1 hover:bg-dental-ink active:bg-dental-ink sm:bottom-5 sm:left-4 sm:h-14 sm:w-14"
+            aria-label="Call clinic"
+          >
+            <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
+          </a>
+          <a
+            href="https://wa.me/919876543210"
+            className="fixed bottom-4 right-3 z-50 grid h-12 w-12 place-items-center rounded-full bg-dental-gold text-white shadow-glow transition duration-300 hover:-translate-y-1 hover:bg-dental-ink sm:bottom-5 sm:right-4 sm:h-14 sm:w-14"
+            aria-label="WhatsApp clinic"
+          >
+            <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
+          </a>
+        </>
+      )}
     </div>
   );
 }
