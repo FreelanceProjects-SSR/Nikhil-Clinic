@@ -143,6 +143,21 @@ img {
 
   body {
     background: linear-gradient(180deg, #fffdf7 0%, #ffffff 48%, #fff8e6 100%);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  header,
+  .fixed {
+    backface-visibility: hidden;
+    contain: layout paint;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  section,
+  article {
+    contain: layout paint;
   }
 
   .glass-panel {

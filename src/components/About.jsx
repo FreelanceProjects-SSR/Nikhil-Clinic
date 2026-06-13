@@ -112,16 +112,21 @@ export default function About() {
                 height="734"
                 className="absolute inset-0 h-full w-full rounded-3xl object-cover object-center"
               />
-              <img
-                src="/optimized/teeth-after.jpg"
-                alt="Professionally whitened teeth after treatment"
-                loading="lazy"
-                decoding="async"
-                width="1100"
-                height="734"
-                className="absolute inset-0 h-full w-full rounded-3xl object-cover object-center transition-[clip-path] duration-150 ease-out"
-                style={{ clipPath: `inset(0 0 0 ${slider}%)` }}
-              />
+              <div
+                className="absolute inset-0 overflow-hidden rounded-3xl"
+                style={{ transform: `translateX(${slider}%)` }}
+              >
+                <img
+                  src="/optimized/teeth-after.jpg"
+                  alt="Professionally whitened teeth after treatment"
+                  loading="lazy"
+                  decoding="async"
+                  width="1100"
+                  height="734"
+                  className="h-full w-full max-w-none rounded-3xl object-cover object-center"
+                  style={{ transform: `translateX(-${slider}%)` }}
+                />
+              </div>
 
               <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-between p-3 sm:p-5">
                 <span className="rounded-full bg-dental-ink/80 px-4 py-2 text-[0.65rem] font-black uppercase tracking-[0.22em] text-white shadow-soft sm:text-xs">
@@ -155,9 +160,9 @@ export default function About() {
                 min="0"
                 max="100"
                 value={slider}
-                onInput={(event) => setSlider(Number(event.target.value))}
                 onChange={(event) => setSlider(Number(event.target.value))}
                 className="absolute inset-0 z-40 h-full w-full cursor-ew-resize opacity-0"
+                style={{ touchAction: "pan-y" }}
                 aria-label="Drag to compare untreated teeth with professionally whitened teeth"
               />
             </div>
