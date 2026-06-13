@@ -116,7 +116,8 @@ img {
     transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .water-fill-card:hover::before {
+  .water-fill-card:hover::before,
+  .water-fill-card:active::before {
     transform: translateY(0);
   }
 }

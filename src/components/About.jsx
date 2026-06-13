@@ -1,7 +1,8 @@
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronsLeftRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { images } from "../data/siteData.js";
+import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
 
 const stats = [
@@ -12,11 +13,11 @@ const stats = [
 
 function CountUpNumber({ value, suffix = "", pad = false }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const shouldCount = useMobileSafeInView(ref);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return undefined;
+    if (!shouldCount) return undefined;
 
     const duration = value >= 1000 ? 1600 : 950;
     let animationFrame;
@@ -39,11 +40,11 @@ function CountUpNumber({ value, suffix = "", pad = false }) {
     animationFrame = window.requestAnimationFrame(animate);
 
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [isInView, value]);
+  }, [shouldCount, value]);
 
   const displayValue = pad ? String(count).padStart(2, "0") : count.toLocaleString("en-IN");
 
-  return <span ref={ref}>{displayValue}{suffix}</span>;
+  return <span ref={ref} className="inline-block tabular-nums">{displayValue}{suffix}</span>;
 }
 
 export default function About() {
@@ -159,6 +160,7 @@ export default function About() {
                 min="0"
                 max="100"
                 value={slider}
+                onInput={(event) => setSlider(Number(event.target.value))}
                 onChange={(event) => setSlider(Number(event.target.value))}
                 className="absolute inset-0 z-40 h-full w-full cursor-ew-resize opacity-0"
                 aria-label="Drag to compare untreated teeth with professionally whitened teeth"

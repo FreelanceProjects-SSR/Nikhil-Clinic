@@ -1,7 +1,7 @@
-import { useInView } from "framer-motion";
 import { ClipboardList, Clock, MapPin, Phone, Send, Smile, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { clinic, services } from "../data/siteData.js";
+import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
 import ThemedDatePicker from "./ThemedDatePicker.jsx";
 import ThemedSelect from "./ThemedSelect.jsx";
@@ -22,11 +22,11 @@ const nextSteps = [
 
 function CountUpNumber({ value, suffix = "", decimals = 0 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const shouldCount = useMobileSafeInView(ref);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return undefined;
+    if (!shouldCount) return undefined;
 
     const duration = value >= 1000 ? 1600 : 950;
     let animationFrame;
@@ -49,11 +49,11 @@ function CountUpNumber({ value, suffix = "", decimals = 0 }) {
     animationFrame = window.requestAnimationFrame(animate);
 
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [isInView, value]);
+  }, [shouldCount, value]);
 
   const displayValue = decimals > 0 ? count.toFixed(decimals) : Math.floor(count).toLocaleString("en-IN");
 
-  return <span ref={ref}>{displayValue}{suffix}</span>;
+  return <span ref={ref} className="inline-block tabular-nums">{displayValue}{suffix}</span>;
 }
 
 export default function Contact() {

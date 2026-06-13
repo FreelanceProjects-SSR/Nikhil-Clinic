@@ -1,6 +1,6 @@
 import { BadgeCheck, Star } from "lucide-react";
-import { useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
 
 const testimonials = [
@@ -62,11 +62,11 @@ const stats = [
 
 function CountUpNumber({ value, suffix = "", decimals = 0 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const shouldCount = useMobileSafeInView(ref);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return undefined;
+    if (!shouldCount) return undefined;
 
     const duration = value >= 1000 ? 1600 : 950;
     let animationFrame;
@@ -89,11 +89,11 @@ function CountUpNumber({ value, suffix = "", decimals = 0 }) {
     animationFrame = window.requestAnimationFrame(animate);
 
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [isInView, value]);
+  }, [shouldCount, value]);
 
   const roundedCount = decimals > 0 ? count.toFixed(decimals) : Math.floor(count).toLocaleString("en-IN");
 
-  return <span ref={ref}>{roundedCount}{suffix}</span>;
+  return <span ref={ref} className="inline-block tabular-nums">{roundedCount}{suffix}</span>;
 }
 
 function RatingStars() {
