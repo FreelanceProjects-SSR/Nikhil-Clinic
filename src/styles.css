@@ -168,6 +168,50 @@ img {
   .water-fill-card:hover {
     transform: none !important;
   }
+
+  .water-fill-card:hover .text-dental-ink,
+  .water-fill-card:active .text-dental-ink {
+    color: #2f2412 !important;
+  }
+
+  .water-fill-card:hover .text-dental-gold,
+  .water-fill-card:active .text-dental-gold,
+  .water-fill-card:hover .text-amber-400,
+  .water-fill-card:active .text-amber-400 {
+    color: #b8860b !important;
+  }
+
+  .water-fill-card:hover .text-stone-400,
+  .water-fill-card:active .text-stone-400 {
+    color: #a8a29e !important;
+  }
+
+  .water-fill-card:hover .text-stone-500,
+  .water-fill-card:active .text-stone-500 {
+    color: #78716c !important;
+  }
+
+  .water-fill-card:hover .text-stone-600,
+  .water-fill-card:active .text-stone-600,
+  .water-fill-card:hover .text-stone-700,
+  .water-fill-card:active .text-stone-700 {
+    color: #57534e !important;
+  }
+
+  .water-fill-card:hover .bg-dental-gold\/10,
+  .water-fill-card:active .bg-dental-gold\/10 {
+    background-color: rgba(184, 134, 11, 0.1) !important;
+  }
+
+  .water-fill-card:hover .bg-dental-cream,
+  .water-fill-card:active .bg-dental-cream {
+    background-color: #fff8e6 !important;
+  }
+
+  .water-fill-card:hover .border-dental-honey\/20,
+  .water-fill-card:active .border-dental-honey\/20 {
+    border-color: rgba(215, 165, 47, 0.2) !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
