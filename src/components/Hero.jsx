@@ -1,23 +1,30 @@
 import { ArrowRight } from "lucide-react";
+import { memo } from "react";
 import { images, specialistTreatments } from "../data/siteData.js";
 
-function HeroImage() {
+const HeroImage = memo(function HeroImage() {
   return (
     <>
       <div className="absolute -inset-2 hidden rounded-[1.5rem] bg-gradient-to-br from-dental-honey/30 via-white to-dental-cream blur-xl sm:block sm:-inset-4 sm:rounded-[2rem] sm:blur-2xl" />
       <div className="relative w-full rounded-[1.5rem] bg-white/90 p-2.5 shadow-glow sm:rounded-[2rem] sm:p-3 sm:backdrop-blur">
-        <img
-          src={images.hero}
-          onError={(event) => {
-            event.currentTarget.src = images.heroFallback;
-          }}
-          alt="Smiling family with mother, father, son and daughter"
-          width="1536"
-          height="1024"
-          fetchPriority="high"
-          decoding="async"
-          className="mx-auto aspect-[4/3] w-full rounded-[1.15rem] object-cover object-center shadow-soft sm:aspect-[3/2] sm:rounded-[1.5rem]"
-        />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={images.heroMobile} width="640" height="427" />
+          <img
+            src={images.hero}
+            srcSet={`${images.heroMobile} 640w, ${images.hero} 1200w`}
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            onError={(event) => {
+              event.currentTarget.src = images.heroFallback;
+              event.currentTarget.removeAttribute("srcset");
+            }}
+            alt="Smiling family with mother, father, son and daughter"
+            width="1200"
+            height="800"
+            fetchPriority="high"
+            decoding="async"
+            className="mx-auto aspect-[4/3] w-full rounded-[1.15rem] object-cover object-center shadow-soft sm:aspect-[3/2] sm:rounded-[1.5rem]"
+          />
+        </picture>
         <div className="mt-3 rounded-2xl bg-white p-3 text-center shadow-soft sm:mt-4 sm:rounded-3xl sm:p-4">
           <p className="text-sm font-black text-dental-ink">All teeth and gum care under one roof</p>
           <p className="mt-1 text-xs font-semibold text-stone-500">Clean, modern and patient-friendly treatments.</p>
@@ -25,9 +32,9 @@ function HeroImage() {
       </div>
     </>
   );
-}
+});
 
-export default function Hero() {
+function Hero() {
   return (
     <section id="home" className="home-hero section-pad bg-gradient-to-br from-white via-dental-pearl to-dental-cream lg:min-h-screen">
       <div className="container-page grid items-center gap-7 lg:min-h-[calc(100vh-8rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 2xl:grid-cols-[0.9fr_1.1fr]">
@@ -73,3 +80,5 @@ export default function Hero() {
     </section>
   );
 }
+
+export default memo(Hero);

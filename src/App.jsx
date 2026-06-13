@@ -1,22 +1,22 @@
 import { Phone } from "lucide-react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import About from "./components/About.jsx";
-import Careers from "./components/Careers.jsx";
 import Contact from "./components/Contact.jsx";
 import DoctorProfile from "./components/DoctorProfile.jsx";
 import Facilities from "./components/Facilities.jsx";
 import Footer from "./components/Footer.jsx";
-import Gallery from "./components/Gallery.jsx";
 import Hero from "./components/Hero.jsx";
 import LegalPage from "./components/LegalPage.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Process from "./components/Process.jsx";
 import Services from "./components/Services.jsx";
-import Testimonials from "./components/Testimonials.jsx";
 import TreatmentDetail from "./components/TreatmentDetail.jsx";
 import { facilityDetails, serviceDetails, specialistTreatments } from "./data/siteData.js";
 
 const normalizeHash = (value) => value || "#home";
+const Careers = lazy(() => import("./components/Careers.jsx"));
+const Gallery = lazy(() => import("./components/Gallery.jsx"));
+const Testimonials = lazy(() => import("./components/Testimonials.jsx"));
 
 function WhatsAppIcon(props) {
   return (
@@ -60,32 +60,32 @@ function App() {
   );
   const selectedDetail = selectedTreatment || selectedService || selectedFacility;
 
+  const handleHashChange = useCallback(() => {
+    const previousHash = currentHashRef.current;
+    const nextHash = normalizeHash(window.location.hash);
+    const stack = historyStackRef.current;
+    const currentIndex = historyIndexRef.current;
+
+    scrollPositionsRef.current[previousHash] = window.scrollY;
+
+    if (currentIndex > 0 && stack[currentIndex - 1] === nextHash) {
+      historyIndexRef.current = currentIndex - 1;
+      navigationModeRef.current = "restore";
+    } else if (currentIndex < stack.length - 1 && stack[currentIndex + 1] === nextHash) {
+      historyIndexRef.current = currentIndex + 1;
+      navigationModeRef.current = "restore";
+    } else {
+      stack.splice(currentIndex + 1);
+      stack.push(nextHash);
+      historyIndexRef.current = stack.length - 1;
+      navigationModeRef.current = "push";
+    }
+
+    currentHashRef.current = nextHash;
+    setHash(nextHash);
+  }, []);
+
   useEffect(() => {
-    const handleHashChange = () => {
-      const previousHash = currentHashRef.current;
-      const nextHash = normalizeHash(window.location.hash);
-      const stack = historyStackRef.current;
-      const currentIndex = historyIndexRef.current;
-
-      scrollPositionsRef.current[previousHash] = window.scrollY;
-
-      if (currentIndex > 0 && stack[currentIndex - 1] === nextHash) {
-        historyIndexRef.current = currentIndex - 1;
-        navigationModeRef.current = "restore";
-      } else if (currentIndex < stack.length - 1 && stack[currentIndex + 1] === nextHash) {
-        historyIndexRef.current = currentIndex + 1;
-        navigationModeRef.current = "restore";
-      } else {
-        stack.splice(currentIndex + 1);
-        stack.push(nextHash);
-        historyIndexRef.current = stack.length - 1;
-        navigationModeRef.current = "push";
-      }
-
-      currentHashRef.current = nextHash;
-      setHash(nextHash);
-    };
-
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
@@ -97,7 +97,7 @@ function App() {
         window.history.scrollRestoration = "auto";
       }
     };
-  }, []);
+  }, [handleHashChange]);
 
   useLayoutEffect(() => {
     if (navigationModeRef.current === "restore") {
@@ -116,6 +116,7 @@ function App() {
   return (
     <div className="min-h-screen overflow-x-clip">
       <Navbar />
+      <Suspense fallback={null}>
       {selectedDetail ? (
         <TreatmentDetail treatment={selectedDetail} />
       ) : isDoctorPage ? (
@@ -159,6 +160,7 @@ function App() {
           <Process />
         </main>
       )}
+      </Suspense>
       <Footer />
       {!selectedDetail && (
         <>

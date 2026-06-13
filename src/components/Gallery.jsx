@@ -1,7 +1,8 @@
+import { memo } from "react";
 import { galleryImages } from "../data/siteData.js";
 import SectionHeader from "./SectionHeader.jsx";
 
-export default function Gallery() {
+function Gallery() {
   return (
     <section id="gallery" className="section-pad bg-dental-cream">
       <div className="container-page">
@@ -18,6 +19,8 @@ export default function Gallery() {
               alt="Dental clinic, patient care and smiling people"
               loading="lazy"
               decoding="async"
+              width={index % 3 === 0 ? "640" : "600"}
+              height={index % 3 === 0 ? "800" : "600"}
               className={`mb-4 w-full break-inside-avoid rounded-2xl object-cover shadow-soft sm:rounded-3xl ${index % 3 === 0 ? "aspect-[4/5]" : "aspect-square"}`}
             />
           ))}
@@ -26,3 +29,5 @@ export default function Gallery() {
     </section>
   );
 }
+
+export default memo(Gallery);

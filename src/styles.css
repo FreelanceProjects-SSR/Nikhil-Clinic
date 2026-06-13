@@ -150,14 +150,11 @@ img {
   header,
   .fixed {
     backface-visibility: hidden;
-    contain: layout paint;
     transform: translate3d(0, 0, 0);
-    will-change: transform;
   }
 
-  section,
-  article {
-    contain: layout paint;
+  section {
+    contain: paint;
   }
 
   .glass-panel {
@@ -182,6 +179,11 @@ img {
 
   .water-fill-card:hover {
     transform: none !important;
+  }
+
+  .testimonial-card {
+    overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .water-fill-card:hover .text-dental-ink,

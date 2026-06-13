@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { memo, useCallback } from "react";
 import { clinic, facilityDetails, specialistTreatments } from "../data/siteData.js";
 
 const quickLinks = [
@@ -12,12 +13,12 @@ const quickLinks = [
   ["Contact", "#contact"]
 ];
 
-export default function Footer() {
-  const scrollToPageTop = () => {
+function Footer() {
+  const scrollToPageTop = useCallback(() => {
     window.setTimeout(() => {
       window.scrollTo({ top: 0, behavior: "auto" });
     }, 0);
-  };
+  }, []);
 
   return (
     <footer className="bg-gradient-to-br from-dental-ink via-[#3a2b12] to-dental-ink px-4 pb-8 pt-12 text-white sm:px-6 sm:pt-16 lg:px-8">
@@ -27,7 +28,9 @@ export default function Footer() {
             <div className="mb-5 flex items-center gap-3">
               <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-glow ring-1 ring-dental-honey/30">
                 <img
-                  src="/LOGO R .jpg.jpeg"
+                  src="/optimized/logo-r-96w.webp"
+                  srcSet="/optimized/logo-r-96w.webp 96w, /optimized/logo-r-192w.webp 192w"
+                  sizes="64px"
                   alt={`${clinic.name} logo`}
                   loading="lazy"
                   width="64"
@@ -130,3 +133,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default memo(Footer);

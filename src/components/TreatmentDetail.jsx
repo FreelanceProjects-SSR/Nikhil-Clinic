@@ -1,4 +1,6 @@
-export default function TreatmentDetail({ treatment }) {
+import { memo } from "react";
+
+function TreatmentDetail({ treatment }) {
   const Icon = treatment.icon;
 
   return (
@@ -37,3 +39,5 @@ export default function TreatmentDetail({ treatment }) {
     </main>
   );
 }
+
+export default memo(TreatmentDetail);

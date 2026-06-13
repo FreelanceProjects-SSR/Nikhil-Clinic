@@ -1,4 +1,5 @@
 import { CalendarCheck, ClipboardList, HeartHandshake, SearchCheck, Smile } from "lucide-react";
+import { memo } from "react";
 import SectionHeader from "./SectionHeader.jsx";
 
 const steps = [
@@ -9,7 +10,7 @@ const steps = [
   ["Step 5", "Happy Smile", Smile]
 ];
 
-export default function Process() {
+function Process() {
   return (
     <section className="section-pad bg-white">
       <div className="container-page">
@@ -42,3 +43,5 @@ export default function Process() {
     </section>
   );
 }
+
+export default memo(Process);

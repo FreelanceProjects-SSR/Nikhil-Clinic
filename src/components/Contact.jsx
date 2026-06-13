@@ -1,5 +1,5 @@
 import { ClipboardList, Clock, MapPin, Phone, Send, Smile, Star } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { clinic, services } from "../data/siteData.js";
 import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
@@ -61,7 +61,7 @@ function CountUpNumber({ value, suffix = "", decimals = 0 }) {
   return <span ref={ref} className="inline-block tabular-nums">{displayValue}{suffix}</span>;
 }
 
-export default function Contact() {
+function Contact() {
   const [message, setMessage] = useState("");
 
   return (
@@ -194,3 +194,5 @@ export default function Contact() {
     </section>
   );
 }
+
+export default memo(Contact);

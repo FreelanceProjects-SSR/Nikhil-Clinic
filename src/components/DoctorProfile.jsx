@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import {
   ArrowRight,
   Award,
@@ -96,7 +96,7 @@ function AnimatedStatValue({ value, countTo, suffix = "" }) {
   return `${count}${suffix}`;
 }
 
-function ContactCard({ item }) {
+const ContactCard = memo(function ContactCard({ item }) {
   const Icon = item.icon;
   const content = (
     <>
@@ -122,9 +122,9 @@ function ContactCard({ item }) {
   }
 
   return <div className={className}>{content}</div>;
-}
+});
 
-export default function DoctorProfile() {
+function DoctorProfile() {
   return (
     <main className="page-top bg-[#fbf8f0] px-4 pb-14 text-dental-ink sm:px-6 sm:pb-16 lg:px-8">
       <div className="mx-auto w-full max-w-[90rem]">
@@ -286,3 +286,5 @@ export default function DoctorProfile() {
     </main>
   );
 }
+
+export default memo(DoctorProfile);

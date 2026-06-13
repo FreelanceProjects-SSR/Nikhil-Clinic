@@ -15,7 +15,7 @@ import {
   Stethoscope,
   UploadCloud
 } from "lucide-react";
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { clinic } from "../data/siteData.js";
 import SectionHeader from "./SectionHeader.jsx";
 import ThemedSelect from "./ThemedSelect.jsx";
@@ -41,15 +41,15 @@ const hiringSteps = [
   "Trial day / final selection"
 ];
 
-export default function Careers() {
+function Careers() {
   const [resumeName, setResumeName] = useState("");
   const [summary, setSummary] = useState("");
-  const scrollToApplication = () => {
+  const scrollToApplication = useCallback(() => {
     document.getElementById("career-application")?.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
-  };
+  }, []);
 
   return (
     <section id="careers" className="bg-gradient-to-b from-dental-pearl via-white to-dental-cream px-4 pb-14 pt-0 sm:px-6 sm:pb-16 lg:pb-24">
@@ -300,3 +300,5 @@ export default function Careers() {
     </section>
   );
 }
+
+export default memo(Careers);

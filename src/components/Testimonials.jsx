@@ -1,5 +1,5 @@
 import { BadgeCheck, Star } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
 
@@ -101,7 +101,7 @@ function CountUpNumber({ value, suffix = "", decimals = 0 }) {
   return <span ref={ref} className="inline-block tabular-nums">{roundedCount}{suffix}</span>;
 }
 
-function RatingStars() {
+const RatingStars = memo(function RatingStars() {
   return (
     <div className="flex gap-1 text-amber-400" aria-label="5 star rating">
       {Array.from({ length: 5 }).map((_, index) => (
@@ -109,9 +109,9 @@ function RatingStars() {
       ))}
     </div>
   );
-}
+});
 
-export default function Testimonials() {
+function Testimonials() {
   return (
     <section className="section-pad bg-gradient-to-b from-dental-cream via-white to-dental-pearl">
       <div className="container-page">
@@ -132,11 +132,11 @@ export default function Testimonials() {
           ))}
         </div>
 
-        <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid auto-rows-fr gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-4">
           {testimonials.map(({ quote, name, treatment, date }) => (
             <article
               key={name}
-              className="water-fill-card group flex min-h-0 flex-col rounded-[1.35rem] border border-dental-honey/20 bg-white/95 p-4 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-dental-gold/60 hover:shadow-glow sm:min-h-72 sm:rounded-[1.75rem] sm:p-5"
+              className="water-fill-card testimonial-card group flex min-w-0 flex-col overflow-hidden rounded-[1.35rem] border border-dental-honey/20 bg-white/95 p-4 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-dental-gold/60 hover:shadow-glow sm:min-h-72 sm:rounded-[1.75rem] sm:p-5"
             >
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <RatingStars />
@@ -170,3 +170,5 @@ export default function Testimonials() {
     </section>
   );
 }
+
+export default memo(Testimonials);

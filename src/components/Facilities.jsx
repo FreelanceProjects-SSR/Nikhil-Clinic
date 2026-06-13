@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react";
+import { memo } from "react";
 import { facilityDetails } from "../data/siteData.js";
 import SectionHeader from "./SectionHeader.jsx";
 
-export default function Facilities() {
+function Facilities() {
   return (
     <section id="facilities" className="section-pad bg-white">
       <div className="container-page">
@@ -11,12 +12,12 @@ export default function Facilities() {
           title="Premium clinic facilities for safe, comfortable treatment"
           text="A bright, hygienic and modern environment helps every patient feel confident before treatment begins."
         />
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {facilityDetails.map(({ title, summary, slug, icon: Icon }) => (
             <a
               key={title}
               href={`#facility/${slug}`}
-              className="water-fill-card group rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-4 pb-10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:p-6 sm:pb-11"
+              className="water-fill-card group min-w-0 rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-4 pb-10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:p-6 sm:pb-11"
             >
               <Icon className="relative z-10 mb-4 h-7 w-7 text-dental-gold transition duration-300 group-hover:text-white sm:mb-5 sm:h-8 sm:w-8" />
               <h3 className="relative z-10 font-black text-dental-ink transition duration-300 group-hover:text-white">{title}</h3>
@@ -31,3 +32,5 @@ export default function Facilities() {
     </section>
   );
 }
+
+export default memo(Facilities);

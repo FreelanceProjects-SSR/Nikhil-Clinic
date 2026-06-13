@@ -1,5 +1,5 @@
 import { ChevronsLeftRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { images } from "../data/siteData.js";
 import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
@@ -51,7 +51,7 @@ function CountUpNumber({ value, suffix = "", pad = false }) {
   return <span ref={ref} className="inline-block tabular-nums">{displayValue}{suffix}</span>;
 }
 
-export default function About() {
+function About() {
   const [slider, setSlider] = useState(50);
 
   return (
@@ -66,6 +66,8 @@ export default function About() {
                 alt="Modern dental clinic"
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
+                width={index === 0 ? "900" : "600"}
+                height="600"
                 className={`h-full min-h-36 rounded-2xl object-cover shadow-soft sm:min-h-48 sm:rounded-3xl ${index === 0 ? "col-span-2 aspect-[16/10]" : "aspect-square"}`}
               />
             ))}
@@ -104,7 +106,9 @@ export default function About() {
           <div className="rounded-[1.5rem] border border-dental-honey/20 bg-gradient-to-br from-white via-dental-pearl to-dental-cream p-2 shadow-glow sm:rounded-[2rem] sm:p-3">
             <div className="relative aspect-[4/3] min-h-56 overflow-hidden rounded-2xl bg-white shadow-soft sm:aspect-[16/8] sm:min-h-72 sm:rounded-3xl lg:aspect-[16/6.5] lg:min-h-0">
               <img
-                src="/optimized/teeth-before.jpg"
+                src="/optimized/teeth-before-desktop.webp"
+                srcSet="/optimized/teeth-before-mobile.webp 640w, /optimized/teeth-before-desktop.webp 1100w"
+                sizes="(max-width: 767px) 100vw, 1100px"
                 alt="Untreated yellow-stained teeth before whitening"
                 loading="lazy"
                 decoding="async"
@@ -117,7 +121,9 @@ export default function About() {
                 style={{ transform: `translateX(${slider}%)` }}
               >
                 <img
-                  src="/optimized/teeth-after.jpg"
+                  src="/optimized/teeth-after-desktop.webp"
+                  srcSet="/optimized/teeth-after-mobile.webp 640w, /optimized/teeth-after-desktop.webp 1100w"
+                  sizes="(max-width: 767px) 100vw, 1100px"
                   alt="Professionally whitened teeth after treatment"
                   loading="lazy"
                   decoding="async"
@@ -172,3 +178,5 @@ export default function About() {
     </section>
   );
 }
+
+export default memo(About);

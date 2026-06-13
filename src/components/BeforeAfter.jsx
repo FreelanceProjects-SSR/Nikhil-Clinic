@@ -1,8 +1,9 @@
 import { Sparkles } from "lucide-react";
+import { memo } from "react";
 import { transformations } from "../data/siteData.js";
 import SectionHeader from "./SectionHeader.jsx";
 
-export default function BeforeAfter() {
+function BeforeAfter() {
   return (
     <section className="section-pad bg-gradient-to-br from-dental-ink via-stone-900 to-dental-gold text-white">
       <div className="container-page">
@@ -15,7 +16,7 @@ export default function BeforeAfter() {
           {transformations.map(([title, text, image], index) => (
             <article key={title} className="rounded-3xl bg-white/10 p-3 shadow-glow ring-1 ring-white/15 backdrop-blur">
               <div className="relative flex min-h-52 items-center justify-center overflow-hidden rounded-2xl bg-white p-2">
-                <img src={image} alt={title} className="h-auto max-h-64 w-full object-contain object-center" />
+                <img src={image} alt={title} loading="lazy" decoding="async" width="640" height="480" className="h-auto max-h-64 w-full object-contain object-center" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-black text-dental-ink">
                   Result {index + 1}
                 </span>
@@ -35,3 +36,5 @@ export default function BeforeAfter() {
     </section>
   );
 }
+
+export default memo(BeforeAfter);

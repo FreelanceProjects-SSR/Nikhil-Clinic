@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react";
+import { memo } from "react";
 import { serviceDetails } from "../data/siteData.js";
 import SectionHeader from "./SectionHeader.jsx";
 
-export default function Services() {
+function Services() {
   return (
     <section id="services" className="section-pad bg-gradient-to-b from-dental-cream to-white">
       <div className="container-page">
@@ -11,12 +12,12 @@ export default function Services() {
           title="Complete dental solutions for every teeth-related problem"
           text="From regular checkups to smile makeovers, every service is presented with calm guidance and modern treatment support."
         />
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
           {serviceDetails.map(({ title, summary, slug, icon: Icon }) => (
             <a
               key={title}
               href={`#service/${slug}`}
-              className="water-fill-card group rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-4 pb-10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:p-5 sm:pb-10"
+              className="water-fill-card group min-w-0 rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-4 pb-10 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:p-5 sm:pb-10"
             >
               <div className="relative z-10 mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-dental-gold/10 text-dental-gold transition duration-300 group-hover:bg-white/20 group-hover:text-white">
                 <Icon className="h-6 w-6" />
@@ -33,3 +34,5 @@ export default function Services() {
     </section>
   );
 }
+
+export default memo(Services);

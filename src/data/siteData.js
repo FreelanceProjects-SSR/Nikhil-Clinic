@@ -26,7 +26,8 @@ export const clinic = {
 };
 
 export const images = {
-  hero: "/family image.jpeg",
+  hero: "/optimized/family-image-desktop.webp",
+  heroMobile: "/optimized/family-image-mobile.webp",
   heroFallback:
     "https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=1200&q=90",
   clinic:
@@ -188,7 +189,7 @@ export const transformations = [
 ];
 
 export const galleryImages = [
-  "/family image.jpeg",
+  "/optimized/family-image-desktop.webp",
   images.clinic,
   images.chair,
   images.dentist,

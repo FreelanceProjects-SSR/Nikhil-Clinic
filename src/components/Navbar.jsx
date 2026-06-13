@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { clinic, facilityDetails, serviceDetails } from "../data/siteData.js";
 
 const links = [
@@ -10,18 +10,18 @@ const links = [
   ["Contact", "#contact"]
 ];
 
-export default function Navbar() {
+function Navbar() {
   const [open, setOpen] = useState(false);
   const [treatmentsOpen, setTreatmentsOpen] = useState(false);
   const [facilitiesOpen, setFacilitiesOpen] = useState(false);
   const featuredTreatments = serviceDetails;
   const featuredFacilities = facilityDetails;
 
-  const closeMenus = () => {
+  const closeMenus = useCallback(() => {
     setOpen(false);
     setTreatmentsOpen(false);
     setFacilitiesOpen(false);
-  };
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-2.5 pt-2.5 sm:px-4 sm:pt-3 lg:px-6">
@@ -30,7 +30,9 @@ export default function Navbar() {
           <a href="#home" onClick={closeMenus} className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-none">
             <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-glow ring-1 ring-dental-honey/25 sm:h-12 sm:w-12 sm:rounded-2xl">
               <img
-                src="/LOGO R .jpg.jpeg"
+                src="/optimized/logo-r-96w.webp"
+                srcSet="/optimized/logo-r-96w.webp 96w, /optimized/logo-r-192w.webp 192w"
+                sizes="48px"
                 alt={`${clinic.name} logo`}
                 width="48"
                 height="48"
@@ -263,3 +265,5 @@ export default function Navbar() {
     </header>
   );
 }
+
+export default memo(Navbar);
