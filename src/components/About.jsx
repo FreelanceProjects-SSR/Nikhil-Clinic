@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ChevronsLeftRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { images } from "../data/siteData.js";
@@ -18,6 +17,11 @@ function CountUpNumber({ value, suffix = "", pad = false }) {
 
   useEffect(() => {
     if (!shouldCount) return undefined;
+
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setCount(value);
+      return undefined;
+    }
 
     const duration = value >= 1000 ? 1600 : 950;
     let animationFrame;
@@ -56,16 +60,12 @@ export default function About() {
         <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {[images.clinic, images.chair, images.dentist].map((image, index) => (
-              <motion.img
+              <img
                 key={image}
                 src={image}
                 alt="Modern dental clinic"
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
                 className={`h-full min-h-36 rounded-2xl object-cover shadow-soft sm:min-h-48 sm:rounded-3xl ${index === 0 ? "col-span-2 aspect-[16/10]" : "aspect-square"}`}
               />
             ))}
@@ -90,12 +90,7 @@ export default function About() {
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          className="mx-auto mt-10 max-w-4xl sm:mt-12"
-        >
+        <div className="mx-auto mt-10 max-w-4xl sm:mt-12">
           <div className="mb-6 text-center">
             <p className="text-xs font-black uppercase tracking-[0.22em] text-dental-gold sm:text-sm sm:tracking-[0.28em]">Smile Makeover</p>
             <h2 className="mt-3 text-2xl font-black leading-tight text-dental-ink sm:text-4xl">
@@ -167,7 +162,7 @@ export default function About() {
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -68,6 +68,11 @@ function CountUpNumber({ value, suffix = "", decimals = 0 }) {
   useEffect(() => {
     if (!shouldCount) return undefined;
 
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setCount(value);
+      return undefined;
+    }
+
     const duration = value >= 1000 ? 1600 : 950;
     let animationFrame;
     let startTime;

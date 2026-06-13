@@ -1,12 +1,11 @@
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { images, specialistTreatments } from "../data/siteData.js";
 
 function HeroImage() {
   return (
     <>
-      <div className="absolute -inset-2 rounded-[1.5rem] bg-gradient-to-br from-dental-honey/30 via-white to-dental-cream blur-xl sm:-inset-4 sm:rounded-[2rem] sm:blur-2xl" />
-      <div className="relative w-full rounded-[1.5rem] bg-white/90 p-2.5 shadow-glow backdrop-blur sm:rounded-[2rem] sm:p-3">
+      <div className="absolute -inset-2 hidden rounded-[1.5rem] bg-gradient-to-br from-dental-honey/30 via-white to-dental-cream blur-xl sm:block sm:-inset-4 sm:rounded-[2rem] sm:blur-2xl" />
+      <div className="relative w-full rounded-[1.5rem] bg-white/90 p-2.5 shadow-glow sm:rounded-[2rem] sm:p-3 sm:backdrop-blur">
         <img
           src={images.hero}
           onError={(event) => {
@@ -32,20 +31,15 @@ export default function Hero() {
   return (
     <section id="home" className="home-hero section-pad bg-gradient-to-br from-white via-dental-pearl to-dental-cream lg:min-h-screen">
       <div className="container-page grid items-center gap-7 lg:min-h-[calc(100vh-8rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 2xl:grid-cols-[0.9fr_1.1fr]">
-        <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="pt-2 sm:pt-0">
+        <div className="pt-2 sm:pt-0">
           <h1 className="max-w-5xl text-[2.05rem] font-black leading-[1.16] text-dental-ink sm:text-5xl sm:leading-[1.14] lg:text-7xl lg:leading-[1.05] 2xl:text-8xl">
             <span className="block lg:inline">Complete Dental</span>{" "}
             <span className="block lg:inline">Care for Your</span>{" "}
             <span className="gradient-text block lg:inline">Beautiful Smile</span>
           </h1>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1, duration: 0.7 }}
-            className="relative mt-6 flex justify-center lg:hidden"
-          >
+          <div className="relative mt-6 flex justify-center lg:hidden">
             <HeroImage />
-          </motion.div>
+          </div>
           <div className="mt-6 grid gap-3 sm:mt-8 sm:flex sm:flex-row">
             <a href="#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-dental-gold px-6 py-3 text-sm font-black text-white shadow-glow transition hover:-translate-y-1 hover:bg-dental-ink sm:min-h-14 sm:px-7 sm:py-4 sm:text-base">
               Book Appointment <ArrowRight className="h-5 w-5" />
@@ -71,10 +65,10 @@ export default function Hero() {
               </a>
             ))}
           </div>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, duration: 0.7 }} className="relative hidden justify-center lg:flex">
+        </div>
+        <div className="relative hidden justify-center lg:flex">
           <HeroImage />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

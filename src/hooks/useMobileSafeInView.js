@@ -1,23 +1,30 @@
-import { useInView } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export default function useMobileSafeInView(ref) {
-  const isInView = useInView(ref, { once: true, margin: "0px 0px -10% 0px", amount: 0.1 });
-  const [hasEnteredView, setHasEnteredView] = useState(false);
-
-  useEffect(() => {
-    if (isInView) {
-      setHasEnteredView(true);
-    }
-  }, [isInView]);
+  const [hasEnteredView, setHasEnteredView] = useState(() => window.matchMedia("(max-width: 767px)").matches);
 
   useEffect(() => {
     if (hasEnteredView) return undefined;
 
-    const checkVisibility = () => {
-      const element = ref.current;
-      if (!element) return;
+    const element = ref.current;
+    if (!element) return undefined;
 
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setHasEnteredView(true);
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+      );
+
+      observer.observe(element);
+      return () => observer.disconnect();
+    }
+
+    const checkVisibility = () => {
       const rect = element.getBoundingClientRect();
       const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
