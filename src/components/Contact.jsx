@@ -124,7 +124,7 @@ function Contact() {
               </label>
 
               <label className="flex items-start gap-3 text-sm font-semibold leading-6 text-stone-700 sm:col-span-2">
-                <input type="checkbox" className="mt-1 h-4 w-4 rounded border-dental-honey text-dental-gold focus:ring-dental-honey" />
+                <input type="checkbox" className="mt-1 h-4 w-4 rounded border-dental-honey accent-dental-gold text-dental-gold focus:ring-dental-honey" />
                 <span>
                   I consent to being contacted by {clinic.name} regarding my appointment.
                 </span>

@@ -102,7 +102,7 @@ img {
   .water-fill-card::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -2px;
     z-index: 0;
     border-radius: inherit;
     background: linear-gradient(180deg, #d7a52f 0%, #c28a05 100%);
@@ -112,7 +112,8 @@ img {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .water-fill-card:hover::before {
+    .water-fill-card:hover::before,
+    .water-fill-card:focus-visible::before {
       transform: translateY(0);
     }
   }
