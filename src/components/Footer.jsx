@@ -7,7 +7,6 @@ const quickLinks = [
   ["About", "#about"],
   ["Treatments", "#services"],
   ["Facilities", "#facilities"],
-  ["Gallery", "#gallery"],
   ["Reviews", "#reviews"],
   ["Careers", "#careers"],
   ["Contact", "#contact"]
@@ -23,7 +22,7 @@ function Footer() {
   return (
     <footer className="bg-gradient-to-br from-dental-ink via-[#3a2b12] to-dental-ink px-4 pb-8 pt-12 text-white sm:px-6 sm:pt-16 lg:px-8">
       <div className="container-page">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.65fr_0.95fr_1.05fr_0.9fr]">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.65fr_0.95fr_1.05fr_0.85fr]">
           <div>
             <div className="mb-5 flex items-center gap-3">
               <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-glow ring-1 ring-dental-honey/30">
@@ -40,8 +39,8 @@ function Footer() {
                 />
               </span>
               <div className="min-w-0">
-                <p className="text-lg font-black leading-tight sm:text-xl">{clinic.name}</p>
-                <p className="mt-1 text-xs font-black uppercase tracking-[0.14em] text-dental-honey sm:tracking-[0.18em]">{clinic.location}</p>
+                <p className="whitespace-nowrap text-base font-black leading-tight sm:text-lg">{clinic.name}</p>
+                <p className="mt-1 text-[0.68rem] font-black uppercase tracking-[0.14em] text-dental-honey sm:text-[0.72rem] sm:tracking-[0.18em]">{clinic.location}</p>
               </div>
             </div>
             <p className="max-w-sm text-sm font-semibold leading-7 text-amber-50/90">
@@ -73,7 +72,7 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-base font-black text-white">Treatments</h3>
+            <h3 className="mb-4 text-base font-black text-white">Specialist</h3>
             <div className="grid gap-3">
               {specialistTreatments.map(({ title, slug }) => (
                 <a key={title} href={`#treatment/${slug}`} className="rounded-lg px-2 py-1.5 text-sm font-bold leading-5 text-amber-50/85 transition hover:bg-white/10 hover:text-dental-honey">

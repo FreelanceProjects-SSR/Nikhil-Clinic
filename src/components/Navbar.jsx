@@ -4,7 +4,6 @@ import { clinic, facilityDetails, serviceDetails } from "../data/siteData.js";
 
 const links = [
   ["Doctor", "#doctor/juliet"],
-  ["Gallery", "#gallery"],
   ["Reviews", "#reviews"],
   ["Careers", "#careers"],
   ["Contact", "#contact"]

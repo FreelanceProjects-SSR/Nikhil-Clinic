@@ -56,7 +56,6 @@ const testimonials = [
 
 const stats = [
   { value: 4.9, label: "Average rating", suffix: "/5", decimals: 1 },
-  { value: 1000, label: "Family visits", suffix: "+" },
   { value: 98, label: "Comfort feedback", suffix: "%" }
 ];
 
@@ -121,7 +120,7 @@ function Testimonials() {
           text="Warm words from patients who visited for checkups, pain relief, kids care and smile treatments."
         />
 
-        <div className="mb-6 grid gap-3 rounded-[1.5rem] border border-dental-honey/20 bg-white/90 p-3 shadow-soft sm:grid-cols-3 sm:gap-4 sm:rounded-[2rem] sm:p-5">
+        <div className="mb-6 grid gap-3 rounded-[1.5rem] border border-dental-honey/20 bg-white/90 p-3 shadow-soft sm:grid-cols-2 sm:gap-4 sm:rounded-[2rem] sm:p-5">
           {stats.map(({ value, label, suffix, decimals }) => (
             <div key={label} className="rounded-2xl bg-dental-cream px-4 py-4 text-center sm:px-5">
               <p className="text-2xl font-black text-dental-gold sm:text-3xl">

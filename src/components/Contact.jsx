@@ -1,4 +1,4 @@
-import { ClipboardList, Clock, MapPin, Phone, Send, Smile, Star } from "lucide-react";
+import { ClipboardList, Clock, MapPin, Phone, Send, Star } from "lucide-react";
 import { memo, useEffect, useRef, useState } from "react";
 import { clinic, services } from "../data/siteData.js";
 import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
@@ -8,7 +8,6 @@ import ThemedSelect from "./ThemedSelect.jsx";
 
 const appointmentHighlights = [
   { icon: Star, value: 4.9, label: "Average Rating", note: "Friendly care from local families", decimals: 1 },
-  { icon: Smile, value: 1000, label: "Family Visits", note: "Checkups, kids care and pain relief", suffix: "+" },
   { icon: MapPin, value: 1, label: "Clinic in Tenkasi", note: "Easy access in Kuthukalvalasai" },
   { icon: Clock, value: 2, label: "Confirmation Time", note: "Our team calls you back", suffix: " hrs" }
 ];

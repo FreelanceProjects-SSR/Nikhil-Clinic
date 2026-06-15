@@ -5,9 +5,8 @@ import useMobileSafeInView from "../hooks/useMobileSafeInView.js";
 import SectionHeader from "./SectionHeader.jsx";
 
 const stats = [
-  { value: 2, label: "Clean rooms", pad: true },
-  { value: 10, label: "Expert care", suffix: "+" },
-  { value: 1000, label: "Family visits", suffix: "+" }
+  { value: 2, label: "Clean operating rooms" },
+  { label: "Sterilization room" }
 ];
 
 function CountUpNumber({ value, suffix = "", pad = false }) {
@@ -79,13 +78,22 @@ function About() {
               title="Modern dental care built for families in Tenkasi"
               text="Our newly built dental clinic in Kuthukalvalasai, Tenkasi provides complete dental care for all teeth and gum related problems. From regular checkups to advanced treatments, we offer safe, clean, modern and patient-friendly dental services for children, adults and senior citizens."
             />
-            <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
               {stats.map(({ value, label, suffix, pad }) => (
-                <div key={label} className="rounded-2xl bg-dental-cream p-4 shadow-soft sm:rounded-3xl sm:p-5">
-                  <p className="text-2xl font-black text-dental-gold sm:text-3xl">
-                    <CountUpNumber value={value} suffix={suffix} pad={pad} />
+                <div
+                  key={label}
+                  className={`water-fill-card touch-fill-card group flex min-h-28 flex-col rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-5 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:min-h-32 sm:rounded-3xl sm:p-6 ${
+                    typeof value === "number" ? "justify-center" : "items-center justify-center text-center"
+                  }`}
+                >
+                  {typeof value === "number" && (
+                    <p className="touch-fill-text relative z-10 text-2xl font-black text-dental-gold transition duration-300 group-hover:text-white group-active:text-white sm:text-3xl">
+                      <CountUpNumber value={value} suffix={suffix} pad={pad} />
+                    </p>
+                  )}
+                  <p className={`touch-fill-text relative z-10 ${typeof value === "number" ? "mt-2" : ""} text-base font-black leading-snug text-dental-ink transition duration-300 group-hover:text-white group-active:text-white sm:text-lg`}>
+                    {label}
                   </p>
-                  <p className="mt-2 font-extrabold text-dental-ink">{label}</p>
                 </div>
               ))}
             </div>

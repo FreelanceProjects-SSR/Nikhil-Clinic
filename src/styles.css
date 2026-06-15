@@ -117,6 +117,10 @@ img {
       transform: translateY(0);
     }
   }
+
+  .touch-fill-card:active::before {
+    transform: translateY(0);
+  }
 }
 
 @media (min-width: 768px) {
@@ -180,6 +184,14 @@ img {
 
   .water-fill-card:hover {
     transform: none !important;
+  }
+
+  .water-fill-card.touch-fill-card::before {
+    display: block;
+  }
+
+  .touch-fill-card:active .touch-fill-text {
+    color: #ffffff !important;
   }
 
   .testimonial-card {

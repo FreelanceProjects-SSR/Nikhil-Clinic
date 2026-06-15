@@ -15,7 +15,6 @@ import { facilityDetails, serviceDetails, specialistTreatments } from "./data/si
 
 const normalizeHash = (value) => value || "#home";
 const Careers = lazy(() => import("./components/Careers.jsx"));
-const Gallery = lazy(() => import("./components/Gallery.jsx"));
 const Testimonials = lazy(() => import("./components/Testimonials.jsx"));
 
 function WhatsAppIcon(props) {
@@ -39,7 +38,6 @@ function App() {
   const isAboutPage = hash === "#about";
   const isServicesPage = hash === "#services";
   const isFacilitiesPage = hash === "#facilities";
-  const isGalleryPage = hash === "#gallery";
   const isReviewsPage = hash === "#reviews";
   const isContactPage = hash === "#contact";
   const isCareersPage = hash === "#careers";
@@ -108,10 +106,10 @@ function App() {
       return;
     }
 
-    if (selectedDetail || isAboutPage || isServicesPage || isFacilitiesPage || isGalleryPage || isReviewsPage || isContactPage || isCareersPage || isDoctorPage || isPrivacyPage || isTermsPage) {
+    if (selectedDetail || isAboutPage || isServicesPage || isFacilitiesPage || isReviewsPage || isContactPage || isCareersPage || isDoctorPage || isPrivacyPage || isTermsPage) {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
-  }, [hash, selectedDetail, isAboutPage, isServicesPage, isFacilitiesPage, isGalleryPage, isReviewsPage, isContactPage, isCareersPage, isDoctorPage, isPrivacyPage, isTermsPage]);
+  }, [hash, selectedDetail, isAboutPage, isServicesPage, isFacilitiesPage, isReviewsPage, isContactPage, isCareersPage, isDoctorPage, isPrivacyPage, isTermsPage]);
 
   return (
     <div className="min-h-screen overflow-x-clip">
@@ -136,10 +134,6 @@ function App() {
       ) : isFacilitiesPage ? (
         <main className="page-top">
           <Facilities />
-        </main>
-      ) : isGalleryPage ? (
-        <main className="page-top">
-          <Gallery />
         </main>
       ) : isReviewsPage ? (
         <main className="page-top">
