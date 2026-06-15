@@ -126,11 +126,11 @@ const ContactCard = memo(function ContactCard({ item }) {
 
 function DoctorProfile() {
   return (
-    <main className="page-top bg-[#fbf8f0] px-4 pb-14 text-dental-ink sm:px-6 sm:pb-16 lg:px-8">
+    <main className="page-top bg-[#fbf8f0] px-3 pb-14 text-dental-ink sm:px-6 sm:pb-16 lg:px-8">
       <div className="mx-auto w-full max-w-[90rem]">
-        <section className="overflow-hidden rounded-[1.5rem] border border-dental-honey/20 bg-white shadow-glow sm:rounded-[2rem]">
+        <section className="overflow-hidden rounded-[1.25rem] border border-dental-honey/20 bg-white shadow-glow sm:rounded-[2rem]">
           <div className="grid items-stretch gap-0 lg:grid-cols-[31rem_minmax(0,1fr)]">
-            <div className="relative min-h-[28rem] overflow-hidden bg-dental-ink sm:min-h-[34rem] lg:min-h-0">
+            <div className="relative min-h-[22rem] overflow-hidden bg-dental-ink sm:min-h-[34rem] lg:min-h-0">
               <img
                 src={doctor.image}
                 alt={`${doctor.name}, ${doctor.title}`}
@@ -147,7 +147,7 @@ function DoctorProfile() {
               <p className="text-xs font-black uppercase tracking-[0.2em] text-dental-gold sm:tracking-[0.3em]">Doctor Profile</p>
               <div className="mt-4 flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                 <div>
-                  <h1 className="text-3xl font-black leading-tight text-dental-ink sm:text-5xl">
+                  <h1 className="text-[2rem] font-black leading-tight text-dental-ink sm:text-5xl">
                     {doctor.name}
                   </h1>
                   <p className="mt-2 text-xl font-black text-dental-gold sm:text-2xl">{doctor.credentials}</p>
@@ -155,7 +155,7 @@ function DoctorProfile() {
                 </div>
                 <a
                   href="#contact"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-dental-gold px-5 py-3 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-dental-ink sm:px-6"
+                  className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-dental-gold px-5 py-3 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-dental-ink sm:px-6"
                 >
                   Book Appointment
                   <ArrowRight className="h-4 w-4" />
@@ -192,9 +192,9 @@ function DoctorProfile() {
           </div>
         </section>
 
-        <section className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
+        <section className="mt-5 grid gap-5 lg:mt-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
           <div className="grid gap-6 lg:gap-8">
-            <section className="rounded-[1.35rem] bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-8">
+            <section className="rounded-[1.25rem] bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-dental-gold text-white">
                   <GraduationCap className="h-6 w-6" />
@@ -216,7 +216,7 @@ function DoctorProfile() {
                         <h3 className="text-lg font-black text-dental-ink transition duration-300 group-hover:text-white">{item.degree}</h3>
                         <p className="mt-2 text-sm font-semibold leading-6 text-stone-600 transition duration-300 group-hover:text-white/90">{item.place}</p>
                       </div>
-                      <span className="relative z-10 inline-flex shrink-0 rounded-full bg-dental-cream px-3 py-1 text-xs font-black text-dental-gold transition duration-300 group-hover:bg-white/20 group-hover:text-white">
+                      <span className="relative z-10 inline-flex shrink-0 self-start rounded-full bg-dental-cream px-3 py-1 text-xs font-black text-dental-gold transition duration-300 group-hover:bg-white/20 group-hover:text-white">
                         {item.years}
                       </span>
                     </div>
@@ -225,7 +225,7 @@ function DoctorProfile() {
               </div>
             </section>
 
-            <section className="rounded-[1.35rem] bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-8">
+            <section className="rounded-[1.25rem] bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-dental-gold text-white">
                   <CalendarCheck className="h-6 w-6" />
@@ -257,7 +257,7 @@ function DoctorProfile() {
           </div>
 
           <aside className="grid gap-8 lg:self-start">
-            <section className="rounded-[1.35rem] bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-6">
+            <section className="rounded-[1.25rem] bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-6">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-dental-gold sm:tracking-[0.22em]">Contact Information</p>
               <div className="mt-5 grid gap-3">
                 {contactCards.map((item) => (
@@ -266,7 +266,7 @@ function DoctorProfile() {
               </div>
             </section>
 
-            <section className="rounded-[1.35rem] bg-dental-ink p-5 text-white shadow-soft sm:rounded-[1.75rem] sm:p-6">
+            <section className="rounded-[1.25rem] bg-dental-ink p-5 text-white shadow-soft sm:rounded-[1.75rem] sm:p-6">
               <div className="flex items-center gap-3">
                 <Sparkles className="h-6 w-6 text-dental-honey" />
                 <h2 className="text-xl font-black">Care Highlights</h2>

@@ -20,7 +20,7 @@ function Footer() {
   }, []);
 
   return (
-    <footer className="bg-gradient-to-br from-dental-ink via-[#3a2b12] to-dental-ink px-4 pb-8 pt-12 text-white sm:px-6 sm:pt-16 lg:px-8">
+    <footer className="bg-gradient-to-br from-dental-ink via-[#3a2b12] to-dental-ink px-3 pb-8 pt-10 text-white sm:px-6 sm:pt-16 lg:px-8">
       <div className="container-page">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.65fr_0.95fr_1.05fr_0.85fr]">
           <div>
@@ -39,7 +39,7 @@ function Footer() {
                 />
               </span>
               <div className="min-w-0">
-                <p className="whitespace-nowrap text-base font-black leading-tight sm:text-lg">{clinic.name}</p>
+                <p className="text-base font-black leading-tight sm:text-lg">{clinic.name}</p>
                 <p className="mt-1 text-[0.68rem] font-black uppercase tracking-[0.14em] text-dental-honey sm:text-[0.72rem] sm:tracking-[0.18em]">{clinic.location}</p>
               </div>
             </div>
@@ -48,14 +48,14 @@ function Footer() {
             </p>
             <div className="mt-6 flex gap-3">
               {[Facebook, Instagram, Linkedin].map((Icon, index) => (
-                <a
+                <button
                   key={index}
-                  href="#home"
+                  type="button"
                   className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-amber-50 transition hover:-translate-y-0.5 hover:bg-dental-gold"
                   aria-label="Social link"
                 >
                   <Icon className="h-5 w-5" />
-                </a>
+                </button>
               ))}
             </div>
           </div>
@@ -118,7 +118,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start gap-2 border-t border-white/10 pb-16 pt-6 text-left text-[11px] font-semibold leading-4 text-amber-50/80 sm:pb-0 sm:text-sm sm:leading-5 lg:items-center lg:text-center">
+        <div className="mt-8 flex flex-col items-start gap-2 border-t border-white/10 pb-20 pt-6 text-left text-[11px] font-semibold leading-4 text-amber-50/80 sm:pb-0 sm:text-sm sm:leading-5 lg:items-center lg:text-center">
           <p>
             Copyright {"\u00A9"} {new Date().getFullYear()} {clinic.name}. All rights reserved.
           </p>

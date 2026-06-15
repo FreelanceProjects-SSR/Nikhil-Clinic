@@ -64,7 +64,7 @@ function Contact() {
   const [message, setMessage] = useState("");
 
   return (
-    <section id="contact" className="bg-gradient-to-b from-white via-dental-pearl to-dental-cream px-4 pb-14 pt-0 sm:px-6 sm:pb-16 lg:pb-24">
+    <section id="contact" className="bg-gradient-to-b from-white via-dental-pearl to-dental-cream px-3 pb-14 pt-0 sm:px-6 sm:pb-16 lg:pb-24">
       <div className="container-page">
         <div className="mx-auto max-w-3xl">
           <SectionHeader
@@ -75,8 +75,8 @@ function Contact() {
         </div>
 
         <div className="mx-auto grid max-w-7xl items-start gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-8">
-          <form className="overflow-hidden rounded-[1.35rem] border border-dental-honey/20 bg-white shadow-soft sm:rounded-[1.75rem]">
-            <div className="border-b border-dental-honey/15 bg-dental-cream px-5 py-5 sm:px-8">
+          <form className="rounded-[1.25rem] border border-dental-honey/20 bg-white shadow-soft sm:rounded-[1.75rem]">
+            <div className="rounded-t-[1.25rem] border-b border-dental-honey/15 bg-dental-cream px-5 py-5 sm:rounded-t-[1.75rem] sm:px-8">
               <p className="text-lg font-black text-dental-gold">Appointment Details</p>
               <p className="mt-1 text-sm font-semibold text-stone-500">Fields marked * are required.</p>
             </div>
@@ -84,15 +84,15 @@ function Contact() {
             <div className="grid gap-x-5 gap-y-4 p-4 sm:grid-cols-2 sm:gap-y-5 sm:p-8">
               <label className="grid gap-2 text-sm font-bold text-dental-ink">
                 <span>Full name <span className="text-dental-gold">*</span></span>
-                <input className="rounded-2xl border border-dental-honey/30 bg-white px-4 py-3 font-semibold outline-none ring-dental-honey transition placeholder:text-stone-400 focus:border-dental-gold focus:ring-2" placeholder="Your full name" />
+                <input className="rounded-2xl border border-dental-honey/30 bg-white px-4 py-3 font-semibold outline-none ring-dental-honey transition placeholder:text-stone-400 focus:border-dental-gold focus:ring-2" placeholder="Your full name" autoComplete="name" />
               </label>
               <label className="grid gap-2 text-sm font-bold text-dental-ink">
                 <span>Mobile number <span className="text-dental-gold">*</span></span>
-                <input className="rounded-2xl border border-dental-honey/30 bg-white px-4 py-3 font-semibold outline-none ring-dental-honey transition placeholder:text-stone-400 focus:border-dental-gold focus:ring-2" placeholder="10-digit mobile number" />
+                <input className="rounded-2xl border border-dental-honey/30 bg-white px-4 py-3 font-semibold outline-none ring-dental-honey transition placeholder:text-stone-400 focus:border-dental-gold focus:ring-2" placeholder="10-digit mobile number" inputMode="tel" autoComplete="tel" />
               </label>
               <label className="grid gap-2 text-sm font-bold text-dental-ink sm:col-span-2">
                 Email address
-                <input className="rounded-2xl border border-dental-honey/30 bg-white px-4 py-3 font-semibold outline-none ring-dental-honey transition placeholder:text-stone-400 focus:border-dental-gold focus:ring-2" placeholder="your@email.com" />
+                <input type="email" className="rounded-2xl border border-dental-honey/30 bg-white px-4 py-3 font-semibold outline-none ring-dental-honey transition placeholder:text-stone-400 focus:border-dental-gold focus:ring-2" placeholder="your@email.com" autoComplete="email" />
               </label>
               <div className="grid gap-2 text-sm font-bold text-dental-ink sm:col-span-2">
                 <span>Treatment needed</span>
@@ -139,7 +139,7 @@ function Contact() {
           </form>
 
           <aside className="grid content-start gap-5 xl:sticky xl:top-28">
-            <div className="rounded-[1.35rem] border border-dental-honey/20 bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-6">
+            <div className="rounded-[1.25rem] border border-dental-honey/20 bg-white p-5 shadow-soft sm:rounded-[1.75rem] sm:p-6">
               <p className="text-lg font-black text-dental-ink">Why Patients Choose Us</p>
               <div className="mt-5 grid gap-5">
                 {appointmentHighlights.map(({ icon: Icon, value, label, note, suffix, decimals }) => (
@@ -159,7 +159,7 @@ function Contact() {
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] bg-dental-ink p-5 text-white shadow-glow sm:rounded-[1.75rem] sm:p-6">
+            <div className="rounded-[1.25rem] bg-dental-ink p-5 text-white shadow-glow sm:rounded-[1.75rem] sm:p-6">
               <p className="flex items-center gap-2 text-lg font-black">
                 <ClipboardList className="h-5 w-5 text-dental-honey" />
                 What Happens Next?
@@ -179,11 +179,11 @@ function Contact() {
           </aside>
         </div>
 
-        <div className="mx-auto mt-8 max-w-7xl overflow-hidden rounded-[1.25rem] bg-dental-ink p-1.5 shadow-glow sm:mt-10 sm:rounded-[1.5rem]">
+        <div className="mx-auto mt-8 max-w-7xl overflow-hidden rounded-[1.15rem] bg-dental-ink p-1.5 shadow-glow sm:mt-10 sm:rounded-[1.5rem]">
           <iframe
             title={`${clinic.name} location in Kuthukalvalasai, Tenkasi`}
             src="https://www.google.com/maps?q=Kuthukalvalasai%2C%20Tenkasi%2C%20Tamil%20Nadu&output=embed"
-            className="h-64 w-full rounded-[1rem] border-0 sm:h-96 sm:rounded-[1.2rem]"
+            className="h-72 w-full rounded-[0.9rem] border-0 sm:h-96 sm:rounded-[1.2rem]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

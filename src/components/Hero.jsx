@@ -6,7 +6,7 @@ const HeroImage = memo(function HeroImage() {
   return (
     <>
       <div className="absolute -inset-2 hidden rounded-[1.5rem] bg-gradient-to-br from-dental-honey/30 via-white to-dental-cream blur-xl sm:block sm:-inset-4 sm:rounded-[2rem] sm:blur-2xl" />
-      <div className="relative w-full rounded-[1.5rem] bg-white/90 p-2.5 shadow-glow sm:rounded-[2rem] sm:p-3 sm:backdrop-blur">
+      <div className="relative w-full rounded-[1.25rem] bg-white/90 p-2 shadow-glow sm:rounded-[2rem] sm:p-3 sm:backdrop-blur">
         <picture>
           <source media="(max-width: 767px)" srcSet={images.heroMobile} width="640" height="427" />
           <img
@@ -22,11 +22,11 @@ const HeroImage = memo(function HeroImage() {
             height="800"
             fetchPriority="high"
             decoding="async"
-            className="mx-auto aspect-[4/3] w-full rounded-[1.15rem] object-cover object-center shadow-soft sm:aspect-[3/2] sm:rounded-[1.5rem]"
+            className="mx-auto aspect-[4/3] w-full rounded-[1rem] object-cover object-center shadow-soft sm:aspect-[3/2] sm:rounded-[1.5rem]"
           />
         </picture>
-        <div className="mt-3 rounded-2xl bg-white p-3 text-center shadow-soft sm:mt-4 sm:rounded-3xl sm:p-4">
-          <p className="text-sm font-black text-dental-ink">All teeth and gum care under one roof</p>
+        <div className="mt-2.5 rounded-xl bg-white p-3 text-center shadow-soft sm:mt-4 sm:rounded-3xl sm:p-4">
+          <p className="text-[0.9rem] font-black text-dental-ink sm:text-sm">All teeth and gum care under one roof</p>
           <p className="mt-1 text-xs font-semibold text-stone-500">Clean, modern and patient-friendly treatments.</p>
         </div>
       </div>
@@ -39,7 +39,7 @@ function Hero() {
     <section id="home" className="home-hero section-pad bg-gradient-to-br from-white via-dental-pearl to-dental-cream lg:min-h-screen">
       <div className="container-page grid items-center gap-7 lg:min-h-[calc(100vh-8rem)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 2xl:grid-cols-[0.9fr_1.1fr]">
         <div className="pt-2 sm:pt-0">
-          <h1 className="max-w-5xl text-[2.05rem] font-black leading-[1.16] text-dental-ink sm:text-5xl sm:leading-[1.14] lg:text-7xl lg:leading-[1.05] 2xl:text-8xl">
+          <h1 className="max-w-5xl text-[2.18rem] font-black leading-[1.12] text-dental-ink sm:text-5xl sm:leading-[1.14] lg:text-7xl lg:leading-[1.05] 2xl:text-8xl">
             <span className="block lg:inline">Complete Dental</span>{" "}
             <span className="block lg:inline">Care for Your</span>{" "}
             <span className="gradient-text block lg:inline">Beautiful Smile</span>
@@ -47,7 +47,7 @@ function Hero() {
           <div className="relative mt-6 flex justify-center lg:hidden">
             <HeroImage />
           </div>
-          <div className="mt-6 grid gap-3 sm:mt-8 sm:flex sm:flex-row">
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:flex sm:flex-row">
             <a href="#contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-dental-gold px-6 py-3 text-sm font-black text-white shadow-glow transition hover:-translate-y-1 hover:bg-dental-ink sm:min-h-14 sm:px-7 sm:py-4 sm:text-base">
               Book Appointment <ArrowRight className="h-5 w-5" />
             </a>
@@ -60,10 +60,10 @@ function Hero() {
               <a
                 key={slug}
                 href={`#treatment/${slug}`}
-                className="water-fill-card group rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-3 pb-8 text-center shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:p-4 sm:pb-8"
+                className="water-fill-card group rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-3.5 pb-9 text-center shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:p-4 sm:pb-8"
               >
                 <Icon className="relative z-10 mx-auto mb-2 h-5 w-5 text-dental-gold transition duration-300 group-hover:text-white sm:h-6 sm:w-6" />
-                <p className="relative z-10 text-[0.65rem] font-extrabold leading-snug text-stone-700 transition duration-300 group-hover:text-white sm:text-xs">
+                <p className="relative z-10 text-[0.74rem] font-extrabold leading-snug text-stone-700 transition duration-300 group-hover:text-white sm:text-xs">
                   {shortTitle}
                 </p>
                 <span className="absolute bottom-3 right-3 z-10 grid h-6 w-6 place-items-center rounded-full bg-dental-gold/10 text-dental-gold transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white/20 group-hover:text-white">

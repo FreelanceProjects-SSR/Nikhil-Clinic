@@ -63,7 +63,7 @@ select option:focus {
 }
 
 .page-top {
-  @apply pt-24 sm:pt-28 lg:pt-32;
+  @apply pt-20 sm:pt-28 lg:pt-32;
 }
 
 .mobile-safe-bottom {
@@ -77,12 +77,19 @@ img {
 
 @media (max-width: 639px) {
   .section-pad {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
   }
 
   .home-hero {
-    padding-top: 6rem;
+    padding-top: 5.75rem;
+    padding-bottom: 2.5rem;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 }
 
@@ -119,6 +126,10 @@ img {
   }
 
   .touch-fill-card:active::before {
+    transform: translateY(0);
+  }
+
+  .water-fill-card.mobile-fill-active::before {
     transform: translateY(0);
   }
 }
@@ -173,7 +184,7 @@ img {
   }
 
   .water-fill-card::before {
-    display: none;
+    display: block;
   }
 
   .water-fill-card,
@@ -188,6 +199,71 @@ img {
 
   .water-fill-card.touch-fill-card::before {
     display: block;
+  }
+
+  .water-fill-card.mobile-fill-active {
+    border-color: #b8860b !important;
+    box-shadow: 0 10px 24px rgba(184, 134, 11, 0.18) !important;
+  }
+
+  .water-fill-card.mobile-fill-active .text-dental-ink,
+  .water-fill-card.mobile-fill-active .text-dental-gold,
+  .water-fill-card.mobile-fill-active .text-amber-400,
+  .water-fill-card.mobile-fill-active .text-stone-400,
+  .water-fill-card.mobile-fill-active .text-stone-500,
+  .water-fill-card.mobile-fill-active .text-stone-600,
+  .water-fill-card.mobile-fill-active .text-stone-700,
+  .water-fill-card.mobile-fill-active .touch-fill-text {
+    color: #ffffff !important;
+  }
+
+  .water-fill-card.mobile-fill-active .text-white\/80,
+  .water-fill-card.mobile-fill-active .text-white\/85,
+  .water-fill-card.mobile-fill-active .text-white\/86,
+  .water-fill-card.mobile-fill-active .text-white\/90 {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .water-fill-card.mobile-fill-active .bg-white,
+  .water-fill-card.mobile-fill-active .bg-dental-cream,
+  .water-fill-card.mobile-fill-active .bg-dental-gold\/10 {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .water-fill-card.mobile-fill-active .bg-dental-gold {
+    background-color: #b8860b !important;
+  }
+
+  .water-fill-card.mobile-fill-active .group-hover\:bg-transparent {
+    background-color: transparent !important;
+  }
+
+  .water-fill-card.mobile-fill-active .group-hover\:bg-white\/20 {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .water-fill-card.mobile-fill-active .group-hover\:text-white,
+  .water-fill-card.mobile-fill-active .group-hover\:text-white\/85,
+  .water-fill-card.mobile-fill-active .group-hover\:text-white\/90 {
+    color: #ffffff !important;
+  }
+
+  .water-fill-card.mobile-fill-active .group-hover\:h-8 {
+    height: 2rem !important;
+  }
+
+  .water-fill-card.mobile-fill-active .group-hover\:w-8 {
+    width: 2rem !important;
+  }
+
+  .water-fill-card.mobile-fill-active .border-dental-honey\/20,
+  .water-fill-card.mobile-fill-active .border-dental-honey\/25,
+  .water-fill-card.mobile-fill-active .border-dental-honey\/35 {
+    border-color: rgba(255, 255, 255, 0.28) !important;
+  }
+
+  .water-fill-card.mobile-fill-active .group-hover\:ring-0 {
+    box-shadow: none !important;
   }
 
   .touch-fill-card:active .touch-fill-text {
@@ -233,6 +309,20 @@ img {
     background-color: rgba(184, 134, 11, 0.1) !important;
   }
 
+  .water-fill-card:hover .bg-dental-gold,
+  .water-fill-card:active .bg-dental-gold,
+  .water-fill-card:hover .group-hover\:bg-transparent,
+  .water-fill-card:active .group-hover\:bg-transparent {
+    background-color: #b8860b !important;
+  }
+
+  .water-fill-card:hover .group-hover\:ring-0,
+  .water-fill-card:active .group-hover\:ring-0 {
+    --tw-ring-offset-width: 0px !important;
+    --tw-ring-color: #fff8e6 !important;
+    box-shadow: 0 0 0 8px #fff8e6 !important;
+  }
+
   .water-fill-card:hover .bg-dental-cream,
   .water-fill-card:active .bg-dental-cream {
     background-color: #fff8e6 !important;
@@ -241,6 +331,52 @@ img {
   .water-fill-card:hover .border-dental-honey\/20,
   .water-fill-card:active .border-dental-honey\/20 {
     border-color: rgba(215, 165, 47, 0.2) !important;
+  }
+
+  body .water-fill-card.mobile-fill-active::before {
+    display: block;
+    transform: translateY(0) !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .text-dental-ink,
+  body .water-fill-card.mobile-fill-active .text-dental-gold,
+  body .water-fill-card.mobile-fill-active .text-amber-400,
+  body .water-fill-card.mobile-fill-active .text-stone-400,
+  body .water-fill-card.mobile-fill-active .text-stone-500,
+  body .water-fill-card.mobile-fill-active .text-stone-600,
+  body .water-fill-card.mobile-fill-active .text-stone-700,
+  body .water-fill-card.mobile-fill-active .touch-fill-text {
+    color: #ffffff !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .bg-white,
+  body .water-fill-card.mobile-fill-active .bg-dental-cream,
+  body .water-fill-card.mobile-fill-active .bg-dental-gold\/10 {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .bg-dental-gold {
+    background-color: #b8860b !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .group-hover\:bg-transparent {
+    background-color: transparent !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .group-hover\:bg-white\/20 {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .group-hover\:ring-0 {
+    box-shadow: none !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .group-hover\:h-8 {
+    height: 2rem !important;
+  }
+
+  body .water-fill-card.mobile-fill-active .group-hover\:w-8 {
+    width: 2rem !important;
   }
 }
 

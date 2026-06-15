@@ -51,7 +51,54 @@ function CountUpNumber({ value, suffix = "", pad = false }) {
 }
 
 function About() {
-  const [slider, setSlider] = useState(50);
+  const sliderFrameRef = useRef(null);
+  const sliderValueRef = useRef(50);
+  const afterLayerRef = useRef(null);
+  const afterImageRef = useRef(null);
+  const dividerRef = useRef(null);
+  const beforeLabelRef = useRef(null);
+  const afterLabelRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (sliderFrameRef.current) {
+        window.cancelAnimationFrame(sliderFrameRef.current);
+      }
+    };
+  }, []);
+
+  const updateSlider = (nextValue) => {
+    const value = Math.max(0, Math.min(100, Number(nextValue)));
+    sliderValueRef.current = value;
+
+    if (sliderFrameRef.current) return;
+
+    sliderFrameRef.current = window.requestAnimationFrame(() => {
+      const slider = sliderValueRef.current;
+
+      if (afterLayerRef.current) {
+        afterLayerRef.current.style.transform = `translate3d(${slider}%, 0, 0)`;
+      }
+
+      if (afterImageRef.current) {
+        afterImageRef.current.style.transform = `translate3d(-${slider}%, 0, 0)`;
+      }
+
+      if (dividerRef.current) {
+        dividerRef.current.style.left = `${slider}%`;
+      }
+
+      if (beforeLabelRef.current) {
+        beforeLabelRef.current.textContent = `${slider}% Untreated`;
+      }
+
+      if (afterLabelRef.current) {
+        afterLabelRef.current.textContent = `${100 - slider}% Whitening`;
+      }
+
+      sliderFrameRef.current = null;
+    });
+  };
 
   return (
     <section id="about" className="section-pad bg-white">
@@ -82,9 +129,7 @@ function About() {
               {stats.map(({ value, label, suffix, pad }) => (
                 <div
                   key={label}
-                  className={`water-fill-card touch-fill-card group flex min-h-28 flex-col rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-5 shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:min-h-32 sm:rounded-3xl sm:p-6 ${
-                    typeof value === "number" ? "justify-center" : "items-center justify-center text-center"
-                  }`}
+                  className="water-fill-card touch-fill-card group flex min-h-28 flex-col items-center justify-center rounded-2xl border-2 border-dental-honey/35 bg-white/85 p-5 text-center shadow-soft transition duration-300 hover:-translate-y-2 hover:border-dental-gold hover:shadow-glow sm:min-h-32 sm:rounded-3xl sm:p-6"
                 >
                   {typeof value === "number" && (
                     <p className="touch-fill-text relative z-10 text-2xl font-black text-dental-gold transition duration-300 group-hover:text-white group-active:text-white sm:text-3xl">
@@ -125,10 +170,12 @@ function About() {
                 className="absolute inset-0 h-full w-full rounded-3xl object-cover object-center"
               />
               <div
+                ref={afterLayerRef}
                 className="absolute inset-0 overflow-hidden rounded-3xl"
-                style={{ transform: `translateX(${slider}%)` }}
+                style={{ transform: "translate3d(50%, 0, 0)", willChange: "transform" }}
               >
                 <img
+                  ref={afterImageRef}
                   src="/optimized/teeth-after-desktop.webp"
                   srcSet="/optimized/teeth-after-mobile.webp 640w, /optimized/teeth-after-desktop.webp 1100w"
                   sizes="(max-width: 767px) 100vw, 1100px"
@@ -138,7 +185,7 @@ function About() {
                   width="1100"
                   height="734"
                   className="h-full w-full max-w-none rounded-3xl object-cover object-center"
-                  style={{ transform: `translateX(-${slider}%)` }}
+                  style={{ transform: "translate3d(-50%, 0, 0)", willChange: "transform" }}
                 />
               </div>
 
@@ -152,17 +199,18 @@ function About() {
               </div>
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-between bg-gradient-to-t from-dental-ink/70 to-transparent p-3 pt-12 sm:p-5 sm:pt-16">
-                <span className="rounded-full bg-white/95 px-3 py-2 text-[0.68rem] font-black text-dental-ink shadow-soft sm:text-sm">
-                  {slider}% Untreated
+                <span ref={beforeLabelRef} className="rounded-full bg-white/95 px-3 py-2 text-[0.68rem] font-black text-dental-ink shadow-soft sm:text-sm">
+                  50% Untreated
                 </span>
-                <span className="rounded-full bg-white/95 px-3 py-2 text-[0.68rem] font-black text-dental-gold shadow-soft sm:text-sm">
-                  {100 - slider}% Whitening
+                <span ref={afterLabelRef} className="rounded-full bg-white/95 px-3 py-2 text-[0.68rem] font-black text-dental-gold shadow-soft sm:text-sm">
+                  50% Whitening
                 </span>
               </div>
 
               <div
-                className="pointer-events-none absolute inset-y-0 z-30 w-1 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(47,36,18,0.15),0_0_28px_rgba(255,255,255,0.95)] transition-[left] duration-150 ease-out"
-                style={{ left: `${slider}%` }}
+                ref={dividerRef}
+                className="pointer-events-none absolute inset-y-0 z-30 w-1 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(47,36,18,0.15),0_0_28px_rgba(255,255,255,0.95)]"
+                style={{ left: "50%", willChange: "left" }}
               >
                 <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-white bg-dental-gold text-white shadow-glow transition duration-200 ease-out hover:scale-110 active:scale-95 sm:h-16 sm:w-16">
                   <ChevronsLeftRight className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -173,8 +221,9 @@ function About() {
                 type="range"
                 min="0"
                 max="100"
-                value={slider}
-                onChange={(event) => setSlider(Number(event.target.value))}
+                defaultValue="50"
+                onInput={(event) => updateSlider(event.target.value)}
+                onChange={(event) => updateSlider(event.target.value)}
                 className="absolute inset-0 z-40 h-full w-full cursor-ew-resize opacity-0"
                 style={{ touchAction: "pan-y" }}
                 aria-label="Drag to compare untreated teeth with professionally whitened teeth"

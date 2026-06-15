@@ -97,6 +97,37 @@ function App() {
     };
   }, [handleHashChange]);
 
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const clearActiveCards = () => {
+      document.querySelectorAll(".water-fill-card.mobile-fill-active").forEach((card) => {
+        card.classList.remove("mobile-fill-active");
+      });
+    };
+
+    const handleMobileCardTap = (event) => {
+      if (!mobileQuery.matches) return;
+
+      const card = event.target.closest?.(".water-fill-card");
+
+      if (!card) {
+        clearActiveCards();
+        return;
+      }
+
+      clearActiveCards();
+      card.classList.add("mobile-fill-active");
+    };
+
+    window.addEventListener("pointerup", handleMobileCardTap, { passive: true });
+    window.addEventListener("hashchange", clearActiveCards);
+
+    return () => {
+      window.removeEventListener("pointerup", handleMobileCardTap);
+      window.removeEventListener("hashchange", clearActiveCards);
+    };
+  }, []);
+
   useLayoutEffect(() => {
     if (navigationModeRef.current === "restore") {
       const savedTop = scrollPositionsRef.current[hash] ?? 0;

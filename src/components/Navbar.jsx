@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { clinic, facilityDetails, serviceDetails } from "../data/siteData.js";
 
 const links = [
@@ -10,6 +10,7 @@ const links = [
 ];
 
 function Navbar() {
+  const navRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [treatmentsOpen, setTreatmentsOpen] = useState(false);
   const [facilitiesOpen, setFacilitiesOpen] = useState(false);
@@ -22,9 +23,33 @@ function Navbar() {
     setFacilitiesOpen(false);
   }, []);
 
+  useEffect(() => {
+    if (!open && !treatmentsOpen && !facilitiesOpen) return undefined;
+
+    const closeOnOutsideClick = (event) => {
+      if (!navRef.current?.contains(event.target)) {
+        closeMenus();
+      }
+    };
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        closeMenus();
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [closeMenus, open, treatmentsOpen, facilitiesOpen]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-2.5 pt-2.5 sm:px-4 sm:pt-3 lg:px-6">
-      <nav className="container-page glass-panel relative rounded-2xl px-3 py-2.5 sm:px-5 sm:py-3">
+    <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3 lg:px-6">
+      <nav ref={navRef} className="container-page glass-panel relative rounded-[1.15rem] px-3 py-2.5 sm:rounded-2xl sm:px-5 sm:py-3">
         <div className="flex items-center justify-between gap-3">
           <a href="#home" onClick={closeMenus} className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-none">
             <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-glow ring-1 ring-dental-honey/25 sm:h-12 sm:w-12 sm:rounded-2xl">
@@ -40,13 +65,13 @@ function Navbar() {
               />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-black leading-tight text-dental-ink sm:text-lg">
+              <span className="block truncate text-[0.92rem] font-black leading-tight text-dental-ink sm:text-lg">
                 {clinic.name}
               </span>
               <span className="block truncate text-[0.68rem] font-semibold text-dental-gold sm:text-xs">{clinic.location}</span>
             </span>
           </a>
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-5 xl:gap-6 lg:flex">
             <a href="#home" onClick={closeMenus} className="text-sm font-bold text-stone-600 transition hover:text-dental-gold">
               Home
             </a>
@@ -165,7 +190,7 @@ function Navbar() {
           </div>
         )}
         {open && (
-          <div className="mt-3 grid max-h-[calc(100dvh-5.8rem)] gap-1.5 overflow-y-auto overscroll-contain border-t border-dental-honey/20 pb-2 pt-3 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+          <div className="mt-3 grid max-h-[calc(100dvh-5.4rem)] gap-1.5 overflow-y-auto overscroll-contain border-t border-dental-honey/20 pb-2 pt-3 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
             <a
               href="#home"
               onClick={closeMenus}
@@ -258,6 +283,13 @@ function Navbar() {
                 {label}
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={closeMenus}
+              className="mt-1 inline-flex min-h-11 items-center justify-center rounded-xl bg-dental-gold px-4 py-2.5 text-sm font-black text-white shadow-soft"
+            >
+              Book Appointment
+            </a>
           </div>
         )}
       </nav>
